@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="original.css"><link rel="stylesheet" href="quick-teams.css"><title>Simulador de gestión de proyectos · Axel Cruz</title>
+<style>body{margin:0;padding:0;background:#0b131b}#home .home-stage{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}#home .play-home{width:100%;max-width:none;display:grid;place-items:center;min-height:100svh}#home .game-launch{width:min(400px,90%)}</style>
+<script src="game-helpers.js" defer></script>
+<script src="energy.js" defer></script>
+<script src="game-es.js" defer></script>
+<script src="editor-es.js" defer></script>
+<script src="game-launch-es.js" defer></script>
+<script src="game-shell-es.js" defer></script>
+</head>
+<body><main id="home"><div class="home-stage"><section class="play-home wrap" aria-labelledby="simulator-heading"><button type="button" id="launch-game" class="game-launch" aria-haspopup="dialog" aria-controls="game-dialog" aria-expanded="false" aria-labelledby="simulator-heading launch-action-label"><span class="launch-top" aria-hidden="true"><span class="panel-status-light"></span><span class="panel-vents"><i></i><i></i><i></i></span></span><h2 id="simulator-heading">Project Manager<span>Game Simulator</span></h2><span class="launch-channels" aria-hidden="true"></span><span class="launch-orbit" aria-hidden="true"><i></i><b>▶</b><i></i></span><span class="launch-action" id="launch-action-label">JUGAR</span></button><dialog id="game-dialog" aria-labelledby="game-dialog-title"><div class="game-dialog-bar"><h2 id="game-dialog-title">Project Manager <span>Game Simulator</span></h2><button type="button" id="close-game" aria-label="Cerrar juego">×</button></div>
+    <section class="command-app" id="pm-simulator" aria-label="Simulador de gestión de proyectos">
+      <div class="console-chrome"><div><span class="console-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>ASIGNA · CONECTA · ENTREGA</b></div><div class="console-utilities"><button type="button" id="motion-toggle" aria-pressed="false">REDUCIR MOVIMIENTO</button></div></div>
+      <div class="task-workbench">
+        <div class="task-invitation"><h2 id="task-instruction">Busca su equipo.<br><span>Toca o arrastra.</span></h2><div class="task-origin"><div class="task-editor" data-editor-theme="deep-sea">
+          <div class="editor-toolbar"><span class="editor-file">Tarea <b id="task-count">01</b>.js</span><div class="editor-themes" role="group" aria-label="Color del editor"><button type="button" data-code-theme="deep-sea" aria-label="Tema 1" aria-pressed="true" title="Theme 1"><i></i></button><button type="button" data-code-theme="midnight" aria-label="Tema 2" aria-pressed="false" title="Theme 2"><i></i></button><button type="button" data-code-theme="neon" aria-label="Tema 3" aria-pressed="false" title="Theme 3"><i></i></button></div></div>
+          <button type="button" class="task-card" id="task-card" aria-describedby="task-access" aria-pressed="false" aria-label="Elegir tarea: Prueba la aceptación de la nueva versión de Android.">
+            <span class="code-line code-task-line"><span class="task-grip" aria-hidden="true">⠿</span><span class="token-string" id="task-text">Prueba la aceptación de la nueva versión de Android.</span><span class="task-drag-mark" aria-hidden="true">↘</span></span>
+          </button><div class="editor-status" aria-hidden="true"><span><i></i> <span id="editor-state">lista para asignar</span></span></div>
+          </div><p id="task-access" class="task-access">Elige un equipo o arrastra la tarea a su caja.</p><fieldset id="quick-teams" aria-label="Asigna la tarea a un equipo"></fieldset></div></div>
+        <div class="specialties-label"><p>Ocho especialidades.<br class="expertise-break"><strong>Coordino equipos de todas estas áreas.</strong></p><span>ABRE UNA CAJA ↗</span></div>
+        <div id="task-teams" class="task-teams" role="group" aria-label="Explora un área o asigna la tarea"></div>
+        <div class="game-status-row"><p id="task-feedback" role="status" aria-live="polite">Elige al equipo que debe realizar esta tarea.</p><div class="game-status-actions"><a id="game-continue" href="#team" hidden>VER EQUIPO ↗</a><button type="button" class="next-task" id="next-task">OTRA TAREA ↻</button></div></div>
+        <div class="game-bottom" hidden><div class="game-ai-row"><span id="game-mode" hidden></span><button type="button" id="ai-task" hidden>CREAR TAREA CON IA LOCAL ✦</button></div></div>
+        <div class="round-score"><div class="round-correct"><span id="connection-count">0 / 10</span><div id="correct-blocks" class="score-blocks" aria-label="0 de 10 aciertos"></div></div><div class="round-errors"><span id="error-count">0 / 3</span><div id="error-blocks" class="score-blocks" aria-label="0 de 3 errores"></div></div><button type="button" id="earned-reminder" class="earned-reminder" aria-haspopup="dialog" aria-controls="reward-modal" aria-label="Ver el recuerdo" hidden><img src="assets/rewards/team-energy-preview.webp" width="32" height="32" alt=""><span>EQUIPO ↗</span></button></div>
+        <p class="round-rule">10 aciertos para ganar. 3 errores para reiniciar.</p>
+      </div>
+    </section></dialog>
+</section></div></main>
+<section class="play-handoff" hidden><p id="handoff-eyebrow"></p><h2 id="handoff-title"></h2></section>
+<dialog id="specialty-modal" class="specialty-modal" aria-labelledby="specialty-title"><canvas id="specialty-energy" aria-hidden="true"></canvas><div class="specialty-shell"><div class="specialty-toolbar"><span id="specialty-code">ÁREA / 01</span><button type="button" id="close-specialty" aria-label="Cerrar área">×</button></div><div class="specialty-body"><div class="specialty-art"><div id="energy-slot"></div><span class="fine">MUCHAS DISCIPLINAS. UN RUMBO COMÚN.</span></div><div id="specialty-copy" class="specialty-copy"></div></div><div class="specialty-bottom"><button type="button" id="specialty-return">← VOLVER AL JUEGO</button><span>CONSERVAS TU AVANCE.</span></div></div></dialog><dialog id="reward-modal" class="reward-scene" aria-labelledby="reward-title" aria-describedby="reward-tip">
+  <button type="button" id="close-reward" class="reward-dismiss" aria-label="Cerrar recuerdo">×</button>
+  <div class="reward-layout">
+    <div class="reward-art" aria-hidden="true"><img class="reward-bird" src="assets/rewards/axel-bird.webp" width="441" height="1357" alt="" decoding="async"></div>
+    <div class="reward-copy">
+      <p class="reward-kicker">10 / 10 ACIERTOS</p>
+      <h2 id="reward-title">¡Bien jugado!</h2>
+      <p class="reward-tip" id="reward-tip">Recuerda lo más importante.<strong>EQUIPO.</strong></p>
+      <a class="reward-keepsake" href="assets/rewards/team-energy-reminder.png" download="TEAM_A_Reminder_by_Axel_Cruz.png" aria-label="Descargar la ilustración en PNG"><img src="assets/rewards/team-energy-preview.webp" width="1369" height="1149" alt="A frosted glass sphere engraved with: Recuerda lo más importante. TEAM" decoding="async"><span>Guarda el recuerdo.<small>DESCARGAR PNG ↓</small></span></a>
+      <a id="reward-next" class="reward-next" href="#team">CONOCE A AXEL <span>01 / EQUIPO ↗</span></a>
+      <button type="button" id="reward-replay" class="reward-replay">Volver a jugar ↻</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-modal" class="support-scene" aria-labelledby="support-title" aria-describedby="support-copy">
+  <button type="button" id="close-support" class="reward-dismiss" aria-label="Cerrar y reintentar">×</button>
+  <p class="support-kicker">REAGRUPÉMONOS</p>
+  <h2 id="support-title">A little<br><em>PM backup?</em></h2>
+  <p class="support-copy" id="support-copy">Juega de nuevo o platiquemos de un proyecto real.</p>
+  <div class="support-actions"><button type="button" id="support-retry">REINTENTAR ↻</button><a id="support-contact" href="mailto:axelcruzmachado@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20project">HABLEMOS ↗</a></div>
+  <p class="support-note">Podemos platicar sin compromiso.</p>
+</dialog>
+<div id="screen-reaction" class="screen-reaction" aria-hidden="true"><i></i></div>
+</body></html>

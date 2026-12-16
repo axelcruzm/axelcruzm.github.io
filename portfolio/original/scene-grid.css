@@ -11,3 +11,8 @@
 }
 #home #home-title > span {color:#4d2ae8;}
 #home #home-title > em {color:#f2573f;}
+
+#home #home-title > span{color:#8066ff}
+#home #home-title > em{color:#ff634f}
+#home .home-manifesto{background:#090910}
+@media(prefers-reduced-motion:reduce){.manifesto-art{animation:none!important}}

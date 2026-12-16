@@ -16,7 +16,7 @@ function fitManifesto(){
   const width=word.getBoundingClientRect().width,glyph=last.getBoundingClientRect().width;
   if(width<=0||glyph<=0)continue;
   const visibleWidth=width,size=parseFloat(getComputedStyle(line).fontSize);
-  line.style.fontSize=(size*available*.975/visibleWidth).toFixed(3)+'px';
+  line.style.fontSize=(size*available*.997/visibleWidth).toFixed(3)+'px';
  }
 }
 function scheduleManifestoFit(){cancelAnimationFrame(manifestoFitFrame);manifestoFitFrame=requestAnimationFrame(fitManifesto);}

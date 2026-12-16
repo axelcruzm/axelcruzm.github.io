@@ -28,8 +28,8 @@ soundButton.addEventListener('click',async()=>{
     if(!enabled) await audioContext.resume();
     enabled=!enabled;
     soundButton.setAttribute('aria-pressed',String(enabled));
-    soundButton.setAttribute('aria-label',(enabled?'Disable':'Enable')+' interaction sounds');
-    soundButton.querySelector('span').textContent=enabled?'Sound on':'Sound off';
+    soundButton.setAttribute('aria-label',document.documentElement.lang.startsWith('es')?(enabled?'Desactivar sonido':'Activar sonido'):(enabled?'Disable':'Enable')+' interaction sounds');
+    soundButton.querySelector('span').textContent=document.documentElement.lang.startsWith('es')?(enabled?'Con sonido':'Sin sonido'):(enabled?'Sound on':'Sound off');
     note(3,true);
   }catch{enabled=false;}
 });

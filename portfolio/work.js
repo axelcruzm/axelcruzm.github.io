@@ -19,7 +19,7 @@ for(const button of filterButtons){
     resultList.replaceChildren(fragment);
     resultList.classList.remove('change');
     requestAnimationFrame(()=>resultList.classList.add('change'));
-    document.getElementById('filter-status').textContent='Showing five achievements in '+filter.label+'.';
+    document.getElementById('filter-status').textContent=(document.documentElement.lang.startsWith('es')?'Cinco logros en ':'Showing five achievements in ')+filter.label+'.';
   });
 }
 

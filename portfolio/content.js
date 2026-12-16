@@ -1,11 +1,4 @@
 const portfolio = {
-  "title": "Senior Digital Manager",
-  "subtitle": "Projects, programs, operations.",
-  "keywords": [
-    "Digital project management · Program management · Client delivery",
-    "Creative operations · Digital products · Learning platforms",
-    "Budgeting & margins · Resource planning · QA/UAT · AI-assisted workflows"
-  ],
   "filters": [
     {
       "id": "delivery",
@@ -55,7 +48,7 @@ const portfolio = {
         {
           "value": "170+",
           "label": "Sales materials",
-          "detail": "Coordinated Kia’s national sales-training portfolio across formats.",
+          "detail": "Coordinated video, animation, graphics and presentations for Kia.",
           "icon": "film",
           "case": "kia"
         },
@@ -205,8 +198,8 @@ const portfolio = {
         },
         {
           "value": "5+",
-          "label": "New opportunities",
-          "detail": "Kia’s ongoing engagement opened additional opportunities with the brand.",
+          "label": "Presentations",
+          "detail": "Presented sales enablement work with Kia teams across Mexico.",
           "icon": "chart",
           "case": "kia"
         }
@@ -220,7 +213,7 @@ const portfolio = {
       "value": "15+",
       "unit": "concurrent projects",
       "story": "I assign people and set delivery priorities across 10+ client relationships. Our teams bring design, engineering, production and QA together, with up to 25 specialists working across the portfolio.",
-      "asset": "assets/tom-brand.webp"
+      "asset": "assets/tom-hd.webp"
     },
     {
       "id": "platforms",
@@ -228,15 +221,15 @@ const portfolio = {
       "value": "4+",
       "unit": "platforms launched and operated",
       "story": "I led discovery, coordinated requirements and specialist delivery, then managed the transition into live support. The portfolio includes Hino’s dealer LMS and Edenred’s learning platform.",
-      "asset": "assets/case/hino.webp"
+      "asset": "assets/architecture.webp"
     },
     {
       "id": "recovery",
-      "name": "Hino platform recovery",
+      "name": "Hino & Edenred · Platform recovery",
       "value": "14",
       "unit": "days to restore service",
-      "story": "I took over the account during a service outage and coordinated an emergency response across engineering, content, QA and the client team. We prioritized defects blocking access, validated the learning workflow and restored service within 14 days for 2,000+ users across 38 dealerships.",
-      "asset": "assets/case/hino.webp"
+      "story": "When training access failed, I coordinated engineering, QA, content teams and client reviewers. We prioritized login blockers, then tested the learning workflow before restoring service within 14 days. Hino and Edenred served 2,000+ and 5,000+ users respectively.",
+      "asset": "assets/case/recovery.svg"
     },
     {
       "id": "hino",
@@ -252,15 +245,15 @@ const portfolio = {
       "value": "60+",
       "unit": "web-based productions",
       "story": "I coordinated instructional design, audiovisual production and QA for Hino’s web-based training materials.",
-      "asset": "assets/case/hino.webp"
+      "asset": "assets/case/hino-concept-v11.webp"
     },
     {
       "id": "hino-business",
       "name": "Hino engagement",
       "value": "38",
-      "unit": "dealers in the Hino network",
+      "unit": "dealers served",
       "story": "I originated Hino’s first LMS engagement at Fentec. I led discovery and negotiations with training and IT stakeholders, then coordinated delivery and support as the platform grew.",
-      "asset": "assets/case/hino.webp"
+      "asset": "assets/case/hino-concept-v11.webp"
     },
     {
       "id": "edenred",
@@ -274,7 +267,7 @@ const portfolio = {
       "id": "kia",
       "name": "Kia Sales Enablement Content",
       "value": "170+",
-      "unit": "national sales materials per year",
+      "unit": "sales enablement materials",
       "story": "I coordinated the production of videos, animations, infographics and presentations, from specialist review through brand and legal approval. I also traveled across Mexico with Kia’s team to present the sales enablement strategy to brand decision-makers.",
       "asset": "assets/case/kia.webp"
     },
@@ -348,19 +341,35 @@ const portfolio = {
       "value": "7",
       "unit": "integrated system components",
       "story": "I led delivery across seven components: the learner web client, Android app, iOS app, admin portal, business intelligence dashboard, Django backend and AWS infrastructure. I coordinated integration and release acceptance across teams.",
-      "asset": "assets/case/hino.webp"
+      "asset": "assets/architecture.webp"
     },
     {
       "id": "software-fabric",
-      "name": "Software Fabric · AI + Human Specialists",
-      "value": "10+",
-      "unit": "projects supported by AI",
+      "name": "AI-assisted delivery",
+      "value": "EN / ES",
+      "unit": "case files with sources",
       "story": "I bring AI into web and software projects alongside a network of specialists. For this portfolio’s bilingual case-files demo, I use retrieval-augmented generation (RAG) so visitors can inspect the sources behind an answer.",
-      "asset": "assets/fentec.svg",
+      "asset": "assets/axel-at-work.webp",
       "link": {
         "href": "rag/",
         "label": "Try the case-files demo"
       }
+    },
+    {
+      "id": "kpmg",
+      "name": "KPMG · Corporate communications",
+      "value": "3",
+      "unit": "production disciplines",
+      "story": "I bring editors, animators and designers together in ClickUp. I turn feedback on individual cuts into assigned changes, check the revised version with QA and coordinate the next client review.",
+      "asset": "assets/case/kpmg.webp"
+    },
+    {
+      "id": "teojama",
+      "name": "Teojama · CapacitaT",
+      "value": "3",
+      "unit": "release checks",
+      "story": "I coordinated three paths for client validation. We tested platform access, SCORM course uploads and an Android test build. I tracked open issues with engineering and separated testing from production approval.",
+      "asset": "assets/case/teojama.webp"
     }
   ],
   "expertise": [
@@ -412,62 +421,5 @@ const portfolio = {
         "software-fabric"
       ]
     }
-  ],
-  "employment": [
-    {
-      "company": "Top of Mind Communication",
-      "role": "Head of Coordination & Quality",
-      "period": "Jul 2025–present",
-      "previous": "Digital Project Coordinator · Feb 2024–Jul 2025",
-      "detail": "Lead 15+ concurrent projects, staffing, margins and quality across 10+ client relationships.",
-      "logo": "assets/tom-brand.webp"
-    },
-    {
-      "company": "Fentec Apps & Web",
-      "role": "Founder & Digital Solutions Lead",
-      "period": "Mar 2015–Feb 2024",
-      "previous": "Part-time during 2023–2024",
-      "detail": "Founded the studio, secured 15+ engagements and led websites and learning platforms from proposal through support.",
-      "logo": "assets/fentec.svg"
-    },
-    {
-      "company": "TOCA Contact Center",
-      "role": "HR & Operations Manager",
-      "period": "Jan 2023–Feb 2024",
-      "previous": "",
-      "detail": "Built HR processes for a 500+ agent organization. Helped one HSBC-linked operation grow from 3 to 50+ agents.",
-      "logo": "assets/toca-brand.webp"
-    }
-  ],
-  "how": [
-    {
-      "name": "Team",
-      "heading": "Staff the work",
-      "detail": "I match the brief to people and capacity. At TOM that means balancing up to 25 specialists across software, creative production and learning.",
-      "case": "tom"
-    },
-    {
-      "name": "Client",
-      "heading": "Scope the decision",
-      "detail": "I turn requests into options with costs, owners and approval dates. At Costco that work grew one video into 12 location-related projects.",
-      "case": "costco"
-    },
-    {
-      "name": "Delivery",
-      "heading": "Verify the release",
-      "detail": "At Hino, I agreed release criteria with the client and coordinated fixes with engineering and QA. We verified access and the learning workflow before returning the platform to service in 14 days.",
-      "case": "recovery"
-    },
-    {
-      "name": "Systems",
-      "heading": "Plan for support",
-      "detail": "I connect the product backlog to access, integrations and reporting. At Hino those decisions shaped certification workflows across 38 dealers.",
-      "case": "hino"
-    }
-  ],
-  "education": "B.Eng., Interactive Technologies and Digital Animation · Universidad del Valle de México, 2017",
-  "learning": "Project Management · 365 Careers / Udemy, 2026",
-  "languages": "Spanish · Native   /   English · C1",
-  "email": "axelcruzmachado@gmail.com",
-  "linkedin": "https://www.linkedin.com/in/axeldanielcruzmachado"
+  ]
 };

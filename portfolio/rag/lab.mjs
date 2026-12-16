@@ -56,6 +56,7 @@ function chooseLanguage(nextLang) {
   const previousSamples = t('samples'), sampleIndex = previousSamples.indexOf(currentQuestion);
   lang = nextLang;
   document.documentElement.lang = lang;
+  document.querySelector('a.home').href=lang==='es'?'../webs-es.html':'../webs.html';
   document.title = lang === 'es' ? 'Casos · Axel Cruz' : 'Case files · Axel Cruz';
   document.querySelectorAll('[data-t]').forEach(node => { node.textContent = t(node.dataset.t); });
   document.querySelectorAll('[data-ph]').forEach(node => { node.placeholder = t(node.dataset.ph); });

@@ -9,7 +9,7 @@ function showCases(title, ids, metric) {
     const row=document.createElement('article');
     row.className='case-row';
     row.innerHTML='<figure class="case-pic"><img alt=""></figure><div class="case-text"><h3></h3><strong></strong><p class="unit"></p><p class="story"></p></div>';
-    row.querySelector('img').src=c.asset;
+    row.querySelector('img').src=c.asset;row.classList.add('pic-'+c.id);
     if(/(brand.webp|fentec.svg)$/.test(c.asset)) row.querySelector('figure').classList.add('logo-pic');
     row.querySelector('h3').textContent=c.name;
     row.querySelector('strong').textContent=metric?.value ?? c.value;

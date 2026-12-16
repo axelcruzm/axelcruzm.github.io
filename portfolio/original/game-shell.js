@@ -16,8 +16,8 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
   event.preventDefault();
-  const [chapter, target] = link.hash.slice(1).split('/');
-  const workPage = new URL('../work.html', location.href);
-  workPage.hash = chapter === 'client' && target ? 'projects' : 'how';
+  const [chapter, target, mode] = link.hash.slice(1).split('/');
+  const workPage = new URL(document.documentElement.lang==='es'?'../work-es.html':'../work.html', location.href);
+  workPage.hash = chapter==='client' && target ? 'case-'+target : mode==='architecture'?'architecture':target==='hiring'||target==='analytics'?target:chapter;
   window.top.location.href = workPage.href;
 });
