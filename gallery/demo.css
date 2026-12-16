@@ -1,0 +1,38 @@
+@import url('../global.css');
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;color:white;isolation:isolate;background:#101611;--hot:#e2fe95;--edge:clamp(18px,5vw,100px)}
+header,footer{display:flex;gap:1rem;align-items:center;padding:1.25rem var(--edge);justify-content:space-between;font:500 .85rem var(--mono)}
+header{border-bottom:1px solid #fff5}footer{border-top:1px solid #fff5}
+header a{color:white;text-decoration:none}header a:hover{text-decoration:underline}
+button{background:transparent;border:1px solid #fff9;color:white;padding:.68em 1.15em;border-radius:4em;cursor:pointer;font-size:.93rem;transition:.2s}
+button:disabled{opacity:.45}button:enabled:hover,button:focus-visible,button[aria-pressed=true],section>button{background:var(--hot);border-color:var(--hot);color:#121212}
+main{display:flex;align-items:center;justify-content:space-between;gap:4vw;padding:4vh var(--edge)}
+section{animation:show .6s both;max-width:100%}small{font:500 clamp(.76rem,1vw,1rem) var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--hot)}
+h1,h2{font:850 clamp(3rem,8vw,10rem)/.98 var(--display);letter-spacing:-.072em;margin:.22em 0}
+p{font-size:clamp(1rem,1.55vw,1.45rem);max-width:39ch;line-height:1.55;margin:1.1em 0 1.6em;text-wrap:pretty}
+.land,body:not(.bruma):before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#081a0ce0,#0c201c33),url('../bruma/hero.webp') 50% center/cover;transition:background-position 1.6s}
+.bruma h1,.bruma h2{font-family:Georgia;font-weight:400;font-style:italic}.bruma h1{font-size:clamp(5rem,13vw,16rem)}
+.bruma h2{font-size:clamp(3rem,6vw,8rem)}
+.guide strong{display:block;margin-bottom:1.6rem;color:var(--hot)}.guide button{margin-top:.4em}
+#orbit{position:relative;flex:none;width:min(37vw,54vh);aspect-ratio:1;margin-right:3vw;border:1px solid #fff9;border-radius:50%;outline:1px solid #fff4;outline-offset:-3vw;animation:turn 95s linear infinite}
+#orbit:before{content:'✳';position:absolute;inset:0;display:grid;place-items:center;color:var(--hot);font-size:6rem}
+#orbit button{position:absolute;width:3.3rem;height:3.3rem;padding:0;inset:calc(50% - 1.65rem) auto auto calc(50% - 1.65rem);transform:rotate(var(--angle)) translateY(calc(min(18.5vw,27vh) * -1)) rotate(calc(-1 * var(--angle)));font-family:var(--mono);backdrop-filter:blur(10px)}
+#orbit span{display:block;animation:turn 95s linear infinite reverse}
+:is(.paused,body:has(#orbit:hover),body:has(#orbit:focus-within)) :is(#orbit,#orbit span){animation-play-state:paused}
+@keyframes turn{to{rotate:360deg}}@keyframes show{from{opacity:0;translate:0 18px}}
+body.nexo{background:#081e78;--hot:#affffd}
+body.nexo:before{background:linear-gradient(90deg,#001457fa 0%,#092279b5 46%,#062d7312),url('../nexo/hero.webp') center/cover}
+.nexo button{border-radius:3px}.nexo header b{font:900 1.7rem var(--display);letter-spacing:-.065em}
+.scene{display:none}.scene.is-active{display:block}.scene h2{font-size:clamp(3rem,7vw,8rem)}
+#modules,#nav-dots{display:flex;flex-wrap:wrap;gap:.5rem}#modules button{background:#001457de}#modules button:is(:hover,[aria-pressed=true]){background:var(--hot)}
+.dot{padding:0;width:13px;height:13px;border-radius:50%!important}.dot.is-active{background:white}#progress{height:4px;background:var(--hot);position:fixed;bottom:0;transition:width .4s}
+input{display:block;width:min(74vw,380px);accent-color:var(--hot);margin:1rem 0 2rem}
+body.pulso{background:#1d0608;--hot:#ff936e}
+body.pulso:before{background:linear-gradient(90deg,#190204f0,#35020599 47%,#15010022),url('../pulso/hero.webp') 70% center/cover}
+.pulso header a{margin-right:auto}.pulso h1,.pulso h2{font:400 clamp(3rem,8vw,10rem)/1.1 var(--grid-type);text-transform:uppercase;letter-spacing:-.05em}
+.pulso h2{font-size:clamp(2rem,4vw,3rem)}
+#bars{display:flex;align-items:end;gap:.5vw;width:26vw;height:40vh;mix-blend-mode:screen;align-self:flex-end}
+#bars i{flex:1;background:var(--hot);animation:play 1s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes play{to{scale:1 .24}}
+dialog{background:#2e0909;color:white;border:1px solid var(--hot);padding:2rem;width:min(540px,94vw);margin:auto}dialog::backdrop{background:#160000bc}nav{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}progress{width:30%;accent-color:var(--hot)}
+@media(max-width:760px){header,footer{gap:.4rem;font-size:.74rem;padding-block:1rem}button{font-size:.82rem;padding:.65em .8em}main{padding-block:2rem}.bruma main{flex-direction:column;align-items:flex-start;justify-content:center;gap:3.5rem}#orbit{width:min(59vw,33vh);align-self:center;margin:0 0 1.5rem}#orbit button{transform:rotate(var(--angle)) translateY(calc(min(29.5vw,16.5vh) * -1)) rotate(calc(-1 * var(--angle)));width:2.6rem;height:2.6rem;inset:calc(50% - 1.3rem) auto auto calc(50% - 1.3rem)}#orbit:before{font-size:3rem}#bars,#scene-label,progress{display:none}.pulso h1{font-size:10.5vw}.nexo h1{font-size:12vw}.nexo header b{font-size:1rem}#nav-dots{gap:5px}.pulso header button{max-width:35vw}dialog{padding:1rem}.bruma h1{font-size:22vw}}
+@media(prefers-reduced-motion:reduce){*,#orbit,#orbit span,#bars i{animation:none!important;transition:none!important}#pause{display:none}}

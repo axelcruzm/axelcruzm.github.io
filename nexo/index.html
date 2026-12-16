@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexo · Operaciones industriales</title><link rel="stylesheet" href="../gallery/demo.css">
+<body class="nexo"><header><a href="../webs-es.html">Axel Cruz / Demo</a><b>NEXO</b><button id="fullscreen">Pantalla completa</button></header>
+<main id="presentation">
+<section class="scene is-active"><small>Ingeniería de operaciones &nbsp; / &nbsp; Concepto</small><h1>Una línea<br>se detiene.</h1><p>¿Cuánto cuesta esperar una respuesta?</p><button data-go="1">Conocer Nexo</button></section>
+<section class="scene"><small>01 / Centro de operaciones</small><h2>Una señal.<br>Un equipo.</h2><p>Nexo reúne avisos de planta, turnos y órdenes de trabajo en un mismo registro. Cada incidencia tiene un responsable y una hora de revisión.</p><button data-go="2">Ver los módulos</button></section>
+<section class="scene"><small>02 / Sistema de trabajo</small><h2 id="module"></h2><p id="details"></p><div id="modules"></div></section>
+<section class="scene"><small>03 / Simulador · Ejemplo hipotético</small><h2 id="loss"></h2><p>Horas de línea detenida al mes, con cuatro paros de igual duración.</p><label>Minutos por paro <output id="value"></output><input type="range" min="15" max="180" step="15" value="45" id="minutes"></label><button data-go="0">Volver al inicio</button></section>
+</main><footer><button id="back">Anterior</button><div id="nav-dots"></div><span id="scene-number"></span><span id="scene-label"></span><button id="next">Siguiente</button></footer><div id="progress"></div>
+<script src="deck.js"></script><script>if(document.referrer && new URL(document.referrer).origin===location.origin && new URL(document.referrer).pathname.endsWith('/webs.html'))document.querySelector('header a').href='../webs.html'</script></body></html>
