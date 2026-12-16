@@ -1,16 +1,143 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bruma · Cuaderno de montaña</title><link rel="stylesheet" href="../gallery/demo.css">
-<body class="bruma"><header><a href="../webs-es.html">Axel Cruz / Demos</a><button id="sound">Activar sonido</button></header>
-<main><div class="land"></div><section class="cover"><small>Cuaderno de montaña &nbsp; / &nbsp; Sierra del Viento</small><h1>Bruma</h1><p>Siete caminos para perder la prisa.</p><button id="explore">Explorar los senderos</button></section>
-<section class="guide" hidden><small id="num"></small><h2 id="name"></h2><p id="desc"></p><strong id="distance"></strong><div><button id="prev">Anterior</button> <button id="next">Siguiente</button> <button id="home">Portada</button></div></section>
-<div id="orbit" aria-label="Senderos"></div></main>
-<footer><span>Atlas natural &nbsp; / &nbsp; Demo ficticia</span><button id="pause">Pausar giro</button></footer>
-<script>
-const trails=[['Umbral','Cruza el primer arco de pinos cuando la niebla aún toca el suelo. Sigue el olor de la resina hasta el claro.','1.8 km · 40 min · Fácil'],['Los helechos','Una antigua vereda de leñadores desciende a la parte húmeda de la sierra. Busca los brotes en espiral junto a las rocas.','3 km · 1 h · Fácil'],['Agua fría','El murmullo del río anuncia una cascada escondida entre dos paredes de basalto.','4.2 km · 2 h · Media'],['El filo','El bosque se abre en una cresta desde donde se ven los dos valles. Reserva la mañana para la subida.','7 km · 4 h · Alta'],['Piedra luna','Las vetas de cuarzo dibujan líneas claras sobre la piedra negra. Una ruta para caminar con la mirada en el suelo.','3.6 km · 90 min · Media'],['Las nubes','Al final de la cuesta, el mirador de madera parece una isla entre nubes.','6 km · 3 h · Media'],['Última luz','Vuelve por el lado oeste. El sol dibuja en el valle las siluetas de los últimos abetos.','2.4 km · 55 min · Fácil']];
-const $=id=>document.getElementById(id);let i=-1,ctx;
-trails.forEach(([title],j)=>{let b=document.createElement('button');b.style.setProperty('--angle',j*360/7+'deg');b.innerHTML='<span>0'+(j+1)+'</span>';b.title=title;b.setAttribute('aria-label',title);b.onclick=()=>go(j);$('orbit').append(b)});
-function go(n){i=(n+7)%7;document.querySelector('.cover').hidden=true;document.querySelector('.guide').hidden=false;$('num').textContent='Sendero 0'+(i+1)+' / 07';$('name').textContent=trails[i][0];$('desc').textContent=trails[i][1];$('distance').textContent=trails[i][2];[...$('orbit').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelector('.land').style.backgroundPosition=(i*15)+'% center'}
-$('explore').onclick=()=>go(0);$('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1);$('home').onclick=()=>{i=-1;document.querySelector('.cover').hidden=false;document.querySelector('.guide').hidden=true;for(let b of $('orbit').children)b.removeAttribute('aria-pressed')};
-$('pause').onclick=()=>{$('pause').textContent=document.body.classList.toggle('paused')?'Reanudar giro':'Pausar giro'};
-$('sound').onclick=()=>{if(ctx){ctx.close();ctx=null;$('sound').textContent='Activar sonido';return}ctx=new AudioContext();let b=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),a=b.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=Math.random()*2-1;let s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;s.loop=true;f.frequency.value=540;g.gain.value=.18;s.connect(f).connect(g).connect(ctx.destination);s.start();$('sound').textContent='Silenciar'};
-document.onkeydown=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Escape')$('home').click()}
-</script><script>if(document.referrer && new URL(document.referrer).origin===location.origin && new URL(document.referrer).pathname.endsWith('/webs.html'))document.querySelector('header a').href='../webs.html'</script></body></html>
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f6">
+  <meta name="description" content="Propuesta A/C para la campaña institucional de cierre de año 2027 de Bruma.">
+  <meta property="og:title" content="BRUMA · Centro de Mando | A/C">
+  <meta property="og:description" content="Resultados, historias e identidad en una campaña integral.">
+  <title>Bruma · Cierre de año 2027 — A/C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/v02.css">
+  <link rel="stylesheet" href="./src/v04.css">
+  <link rel="stylesheet" href="./src/v06.css">
+  <link rel="stylesheet" href="./src/v07.css">
+  <link rel="stylesheet" href="./src/v08.css">
+  <link rel="stylesheet" href="./src/v09.css">
+  <link rel="stylesheet" href="./src/v10.css">
+  <link rel="stylesheet" href="./src/v11.css?v=48">
+  <style>
+    #journeyDecision { display:grid; gap:16px; margin:18px 0; }
+    #journeyDecision label { display:grid; gap:6px; font-weight:700; }
+    #journeyDecision select { max-width:100%; padding:10px; border:1px solid #9eaeb1; border-radius:6px; font:inherit; background:white; color:#20383c; }
+    #journeyDecision a { width:fit-content; text-decoration:none; }
+    #journeyDecision [hidden] { display:none; }
+  </style>
+<style>@media(prefers-reduced-motion:no-preference){.government-seal img{animation:sealSpin 8s linear infinite}@keyframes sealSpin{to{transform:rotateY(360deg)}}}</style></head>
+<body>
+  <div class="app-shell v04-shell">
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <header class="tom-ribbon" aria-label="Identidad A/C">
+      <a class="tom-ribbon-logo" href="#inicio" aria-label="Axel Cruz, Centro de Mando">
+        <img src="./assets/ac.svg" alt="A/C · Axel Cruz" width="135" height="73" fetchpriority="high" decoding="async">
+      </a>
+      <span class="tom-ribbon-rule" aria-hidden="true"></span>
+      <span class="tom-ribbon-label">CAMPAÑA INSTITUCIONAL · CIERRE DE AÑO 2027</span>
+      <span class="tom-ribbon-end" aria-hidden="true"><i></i><i></i><i></i></span>
+    </header>
+
+    <main id="inicio" class="main-view single-screen v04-main">
+      <section class="command" aria-label="Mapa interactivo de la propuesta y los temas de campaña">
+        <div class="command-noise" aria-hidden="true"></div>
+        <div class="command-guidance" aria-label="Instrucción de interacción">
+          <span class="guidance-mark" aria-hidden="true"></span>
+          <div class="orbital-heading-row"><div class="proposal-heading"><span>PROPUESTA A/C</span><strong>Campaña institucional</strong><small>Cierre de año <b>2027</b></small></div><button type="button" class="sound-toggle orbital-sound" data-sound-toggle aria-label="Activar música y efectos" aria-pressed="false"></button></div>
+        </div>
+        <svg class="orbit-connection" id="orbitConnection" aria-hidden="true" preserveAspectRatio="none"><line id="connectionLine" x1="0" y1="0" x2="0" y2="0" /></svg>
+        <div class="rings-markings" aria-hidden="true"></div>
+        <div class="orbit-title orbit-title-outer">NUESTRA PROPUESTA</div>
+        <div class="orbit-title orbit-title-inner">TEMAS DE CAMPAÑA</div>
+        <div class="command-orbit outer" id="outerOrbit" aria-label="Siete capítulos de la propuesta">
+          <div class="orbit-border" aria-hidden="true"></div>
+          <div class="orbit-track outer-track" id="serviceTrack"></div>
+        </div>
+        <div class="command-orbit inner" id="innerOrbit" aria-label="Cuatro temas de Bruma">
+          <div class="orbit-border inner-border" aria-hidden="true"></div>
+          <div class="orbit-track inner-track" id="themeTrack"></div>
+        </div>
+        <div class="service-soft-halo" aria-hidden="true"></div>
+        <div class="durango-core" id="durangoCore">
+          <div class="core-silver-ring" aria-hidden="true"></div>
+          <div class="core-dark">
+            <img src="./assets/bruma.svg" alt="Bruma Sierra del Valle, identidad institucional de referencia" width="368" height="101" fetchpriority="high" decoding="async">
+            <span class="core-hero-wordmark-text">BRUMA</span>
+            <p class="core-claim"><span class="core-claim-first">Cierre de año</span> <em>2027.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mobile-command" aria-label="Explorador táctil de capacidades">
+        <p class="mobile-section-caption">TEMAS DE CAMPAÑA</p>
+        <div class="mobile-themes" id="mobileThemes"></div>
+        <div class="mobile-service-head"><button id="startJourneyMobile" type="button" class="journey-start">Explorar propuesta <span aria-hidden="true">→</span></button></div>
+        <div class="mobile-services" id="mobileServices"></div>
+      </section>
+    </main>
+
+    <footer class="control-bar control-bar-sales">
+      <div class="control-index"><span class="control-dot"></span> A/C <span class="control-slash">/</span> BRUMA</div>
+      <div class="powered-pill">POWERED WITH AI · TECH EXPERTS · HUMAN DEVELOPERS</div>
+      <div class="control-actions">
+        <button type="button" class="icon-action sound-toggle" data-sound-toggle aria-label="Activar música y efectos" aria-pressed="false"></button><button id="motionToggle" class="icon-action" aria-label="Pausar movimiento orbital" aria-pressed="false" title="Pausar / reanudar órbitas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button id="fullscreenToggle" class="icon-action" aria-label="Ver en pantalla completa" title="Pantalla completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="government-seal" aria-label="Emblema institucional de Bruma animado en rotación 3D, en escala de grises">
+        <picture>
+          
+          
+          <img src="./assets/seal.svg" alt="Emblema de Bruma con un movimiento de estudio suave, centrado e iluminación plateada" width="240" height="240" loading="eager" decoding="async">
+        </picture>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <div class="dialog-frame">
+      <div class="service-art-composition" aria-hidden="true"><img id="serviceArt" class="service-art" alt="" decoding="async"><img id="animalArt" class="animal-art" alt="" decoding="async"></div>
+      <img class="dgo-masthead" src="./assets/bruma.svg" alt="Bruma">
+      <section class="dialog-image-pane">
+        <div class="dialog-image" id="dialogImage">
+          <img id="detailPhoto" alt="Fotografía documental de Bruma" loading="lazy" decoding="async">
+          <video id="detailVideo" muted loop playsinline preload="none" hidden></video>
+          <button id="videoToggle" type="button" class="video-toggle" hidden aria-label="Reproducir video">▶</button>
+          <div class="dgo-signature" aria-hidden="true"><img src="./assets/bruma.svg" alt=""></div>
+          <div class="brand-corner-filter" aria-hidden="true"></div>
+          <div class="photo-atmosphere" aria-hidden="true"></div>
+          <div class="photo-place"><span class="photo-marker"></span><span id="detailLocation">BRUMA · SIERRA</span></div>
+        </div>
+        <div class="photo-credit" id="photoCredit"></div><div id="chapterCanvas" class="chapter-canvas" hidden></div>
+      </section>
+      <section class="dialog-copy-pane">
+        <div class="dialog-topline">
+          <div id="detailKicker" class="modal-kicker">A/C / CAPACIDAD 01 DE 07</div>
+          <button id="closeDialog" class="close-action" aria-label="Cerrar detalle" title="Cerrar detalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="dialog-content-scroll">
+
+          <div class="service-identity" id="serviceIdentity"><div class="service-ordinal"><span id="heroNumber">01</span><small>/ 07</small></div></div>
+          <div id="detailServiceName" class="detail-service-name">Consultoría estratégica</div>
+          <h2 id="detailTitle">Primero, claridad.</h2>
+          <p id="detailPromise" class="detail-promise"></p>
+          <p id="detailLead" class="dialog-lead"></p>
+          <div id="detailVisual" class="detail-visual" aria-label="Explorar el capítulo de la propuesta"></div>
+          <div id="heroServiceIcon" class="hero-service-icon" aria-hidden="true"></div>
+          <div id="serviceFacts" class="service-facts" hidden></div>
+          <p id="themeSupport" class="theme-support" hidden></p>
+        </div>
+        <div class="dialog-footer"><div class="animal-gallery" aria-label="Fauna de Bruma"><img src="./assets/illustrations/lagartija-bolson.webp" alt="Lagartija del Bolsón" loading="lazy"><img src="./assets/illustrations/culebra-fox.webp" alt="Culebra de Fox" loading="lazy"><img src="./assets/illustrations/culebra-agua.webp" alt="Culebra de agua" loading="lazy"><img src="./assets/illustrations/cachorrito.webp" alt="Cachorrito del Mezquital" loading="lazy"><img src="./assets/illustrations/tortuga-bolson.webp" alt="Tortuga del Bolsón" loading="lazy"><img src="./assets/illustrations/tortuga-lodo.webp" alt="Tortuga de lodo" loading="lazy"><img src="./assets/illustrations/loro.webp" alt="Loro corona lila" loading="lazy"></div><span class="theme-music-credit">Sierra <span>Estudio sonoro</span></span><span id="journeyLabel">SERVICIOS A/C</span><div class="dialog-pager"><button type="button" class="sound-toggle" data-sound-toggle aria-label="Activar música y efectos" aria-pressed="false"></button><button id="prevDetail" aria-label="Servicio anterior" title="Anterior">←</button><span id="pagerText" aria-live="polite">01 / 07</span><button id="nextDetail" aria-label="Servicio siguiente" title="Siguiente">→</button></div></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/app.js?v=audio-2x"></script>
+</body>
+</html>
+

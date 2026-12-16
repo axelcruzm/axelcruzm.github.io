@@ -1,8 +1,8 @@
 (()=>{
   'use strict';
   const scenes=[...document.querySelectorAll('.scene')];
-  const labels=['Incidencia','Nexo','Módulos','Simulador'];
-const total=scenes.length-1;
+  const labels=['DISTANCIA','VECTOR','SERVICIOS','NEXO INDUSTRIAL'];
+  const total=scenes.length-1;
   const el={
     back:document.getElementById('back'),
     next:document.getElementById('next'),
@@ -41,7 +41,7 @@ const total=scenes.length-1;
     el.back.disabled=index===0;
     el.next.disabled=index===scenes.length-1;
     el.label.textContent=labels[index]||'';
-    el.num.textContent=String(index+1).padStart(2,'0')+' / '+String(total+1).padStart(2,'0');
+    el.num.textContent=String(index).padStart(2,'0')+' / '+String(total).padStart(2,'0');
     el.progress.style.width=((index+1)/scenes.length*100)+'%';
     if(typeof prepareNextScene==='function')prepareNextScene(index);
   }
@@ -101,10 +101,77 @@ const total=scenes.length-1;
     stage.addEventListener('touchmove',event=>{if(event.touches.length>1)start=null;},{passive:true});
   }
 
-  const modules=[['Detección','El operador indica la línea y el síntoma. La alerta conserva la hora exacta de inicio.'],['Turnos','El supervisor recibe las incidencias abiertas y asigna un técnico disponible.'],['Inventario','El equipo consulta existencias y reserva las piezas para la orden de trabajo.'],['Bitácora','Cada intervención deja un registro de acciones, tiempos y verificación de la línea.'],['Análisis','Compara la duración de los paros antes y después de cada cambio.']];
-const $=x=>document.getElementById(x);
-modules.forEach(([title,text],i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>{$('module').textContent=title;$('details').textContent=text;for(let n of $('modules').children)n.setAttribute('aria-pressed',n===b)};$('modules').append(b)});$('modules').firstChild.click();
-$('minutes').oninput=()=>{$('value').textContent=$('minutes').value;$('loss').textContent=$('minutes').value/15+' h'};$('minutes').oninput();
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
-buildDots();bindKeys();bindUi();bindTouchNavigation();go(0);
+  // Pointer events on the five individual nodes. No repeated geometry reads.
+  function setupOrbitHover(){
+    const scene=scenes[0];
+    const nodes=[...scene.querySelectorAll('.orbit-node')];
+    const clear=()=>nodes.forEach(node=>node.classList.remove('is-near'));
+    nodes.forEach(node=>{
+      node.addEventListener('pointerenter',()=>{
+        if(current===0 && window.matchMedia('(pointer:fine)').matches)node.classList.add('is-near');
+      },{passive:true});
+      node.addEventListener('pointerleave',()=>node.classList.remove('is-near'),{passive:true});
+    });
+    scene.addEventListener('pointerleave',clear,{passive:true});
+  }
+  document.addEventListener('visibilitychange',()=>{
+    document.documentElement.classList.toggle('page-hidden',document.hidden);
+  });
+
+
+  // Progressive quality tiers. Device hints are optional; no tracking or telemetry.
+  function setupAdaptiveEffects(){
+    const root=document.documentElement;
+    const coarse=window.matchMedia('(pointer: coarse)');
+    const setQuality=()=>{
+      const saveData=navigator.connection?.saveData===true;
+      const ram=Number(navigator.deviceMemory)||0;
+      const cores=Number(navigator.hardwareConcurrency)||0;
+      const lite=saveData||(ram>0&&ram<=2)||(coarse.matches&&cores>0&&cores<=4);
+      root.dataset.effects=lite?'lite':coarse.matches?'balanced':'full';
+    };
+    setQuality();
+    coarse.addEventListener?.('change',setQuality);
+  }
+
+  // Warm only the following scene's images during idle time, not the entire deck.
+  function setupImagePreparation(){
+    let scheduled=null;
+    const prepared=new WeakSet();
+    const prepare=index=>{
+      const scene=scenes[index];
+      if(!scene)return;
+      for(const img of scene.querySelectorAll('img')){
+        if(prepared.has(img))continue;
+        prepared.add(img);
+        if(img.loading==='lazy')img.loading='eager';
+        if(typeof img.decode==='function')img.decode().catch(()=>{});
+      }
+    };
+    const request=fn=>window.requestIdleCallback
+      ?window.requestIdleCallback(fn,{timeout:1200})
+      :window.setTimeout(fn,220);
+    const cancel=id=>{
+      if(id===null)return;
+      if(window.cancelIdleCallback)window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+    return index=>{
+      cancel(scheduled);
+      scheduled=request(()=>{
+        scheduled=null;
+        prepare(index+1);
+      });
+    };
+  }
+  setupAdaptiveEffects();
+  const prepareNextScene=setupImagePreparation();
+
+  buildDots();
+  bindKeys();
+  bindUi();
+  bindTouchNavigation();
+  const requested=Number(new URLSearchParams(location.search).get('scene'));
+  go(Number.isInteger(requested) && requested>=0 && requested<scenes.length?requested:0);
+  setupOrbitHover();
 })();
