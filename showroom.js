@@ -6,6 +6,7 @@
  const network=$('#network'),person=$('#person'),qty=$('#qty'),counts=people.map(()=>0);
  const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;');
  const pos=people.map((_,i)=>({x:333*Math.cos(i*Math.PI/9),y:333*Math.sin(i*Math.PI/9)}));
+ let frame;
  function draw(){
    const current=+person.value,p=people[current],total=counts.reduce((a,b)=>a+b,0);
    let lines='',dots='';
@@ -18,7 +19,12 @@
     const d=Math.hypot(p.x,p.y)||1,k=Math.max(1,(center+10+radii[i])/d);p.x*=k;p.y*=k
    });
    const edge=Math.max(400,...pos.map((p,i)=>Math.max(Math.abs(p.x),Math.abs(p.y))+radii[i]+6));
-   const old=Array.from(network.querySelectorAll('g[data-p] circle'),e=>['cx','cy','r'].map(k=>+e.getAttribute(k)));
+   cancelAnimationFrame(frame);
+   const old=Array.from(network.querySelectorAll('g[data-p]'),g=>{
+     const m=g.transform.baseVal.getItem(0).matrix;
+     return [m.e,m.f,g.querySelector('circle').r.baseVal.value];
+   });
+   const lastBox=network.querySelector('svg')?.viewBox.baseVal.width/2;
    people.forEach((role,i)=>{
      const a=i*Math.PI/9-Math.PI/2,x=400+pos[i].x,y=400+pos[i].y,on=i===current;
      const r=radii[i],c=colors[i%4],ink=on||counts[i]?i%4===1?'#fff':'#000':'#fff';
@@ -29,7 +35,25 @@
      dots+='<g data-p="'+i+'" transform="translate('+x+' '+y+')"><circle r="'+r+'" fill="'+(on||counts[i]?c:'#121212')+'" stroke="'+c+'" stroke-width="3"/><text fill="'+ink+'" font-size="'+size+'">'+words.map((w,j)=>'<tspan x="0" y="'+((j-(words.length-1)/2)*18+5-(counts[i]?7:0))+'">'+esc(w)+'</tspan>').join('')+(counts[i]?'<tspan x="0" dy="20">'+counts[i]+'</tspan>':'')+'</text></g>';
    });
    network.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(400-edge)+' '+(400-edge)+' '+(edge*2)+' '+(edge*2)+'" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle"><rect x="'+(400-edge)+'" y="'+(400-edge)+'" width="'+(2*edge)+'" height="'+(2*edge)+'" fill="#080808"/>'+lines+dots+'<circle cx="400" cy="400" r="110" fill="#fff"/><text x="400" y="399" font-size="52" letter-spacing="-3">'+(total||'AXEL')+'</text><text x="400" y="434" font-size="17">'+(total?t('TEAM SIZE','PERSONAS'):'CRUZ')+'</text></svg>';
-   if(old.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)network.querySelectorAll('g[data-p]').forEach((g,i)=>{const c=g.querySelector('circle'),[x,y,r]=old[i];g.animate([{transform:'translate('+(x-c.getAttribute('cx'))+'px,'+(y-c.getAttribute('cy'))+'px)'},{transform:'translate(0,0)'}],350);c.animate([{r:r+'px'},{r:c.getAttribute('r')+'px'}],350)});
+   if(old.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+     const svg=network.querySelector('svg'),links=svg.querySelectorAll('line');
+     const nodes=Array.from(svg.querySelectorAll('g[data-p]'),g=>[g,g.querySelector('circle')]);
+     const start=performance.now();
+     const mix=(a,b,k)=>a+(b-a)*k;
+     function animate(now){
+       const k=1-(1-Math.min(1,Math.max(0,(now-start)/320)))**3;
+       const extent=mix(lastBox,edge,k);
+       svg.setAttribute('viewBox',[400-extent,400-extent,2*extent,2*extent].join(' '));
+       nodes.forEach(([g,c],i)=>{
+         const x=mix(old[i][0],400+pos[i].x,k),y=mix(old[i][1],400+pos[i].y,k);
+         g.setAttribute('transform','translate('+x+' '+y+')');
+         c.setAttribute('r',mix(old[i][2],radii[i],k));
+         links[i].setAttribute('x2',x);links[i].setAttribute('y2',y);
+       });
+       if(k<1)frame=requestAnimationFrame(animate);
+     }
+     animate(start);
+   }
    $('#roleInfo').textContent=p.detail;qty.value=counts[current];$('#minus').disabled=!counts[current];
    $('#headcount').textContent='Total '+total;
    $('#roleCase').dataset.case=p.case;$('#roleCase').textContent=t('See case','Ver caso')+' · '+p.case.toUpperCase();
@@ -72,10 +96,35 @@
   if(hash.startsWith('case-')){const id=hash.slice(5);const target=all('.exhibit').find(b=>b.dataset.case===id);if(target){target.scrollIntoView({block:'center'});target.click()}}
  }
  addEventListener('hashchange',route);route();
- const nav=all('.chapterNav a');let scheduled=false;
- function highlight(){scheduled=false;let active=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.42).pop()||nav[0];
-  nav.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
- addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(highlight)}},{passive:true});highlight();
+ const rail=$('.work-rail'),toggle=rail.querySelector('button'),nav=all('#work-links a');
+ const targets=nav.map(a=>$(a.hash));
+ let scheduled=false,previous=-1;
+ function highlight(){
+   scheduled=false;
+   const active=Math.max(0,targets.findLastIndex(node=>node.getBoundingClientRect().top<=innerHeight*.36));
+   if(active===previous)return;
+   previous=active;
+   nav.forEach((a,i)=>i===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+   toggle.querySelector('span').textContent=nav[active].textContent;
+   toggle.setAttribute('aria-label',rail.getAttribute('aria-label')+' · '+nav[active].textContent);
+ }
+ function request(){if(!scheduled){scheduled=true;requestAnimationFrame(highlight)}}
+ function expand(open){toggle.setAttribute('aria-expanded',String(open))}
+ toggle.onclick=()=>expand(toggle.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',e=>{if(!toggle.contains(e.target))expand(false)});
+ rail.addEventListener('focusout',e=>{if(!rail.contains(e.relatedTarget))expand(false)});
+ rail.addEventListener('keydown',e=>{if(e.key==='Escape'){expand(false);toggle.focus()}});
+ for(const link of nav)link.onclick=e=>{
+   if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+   e.preventDefault();expand(false);
+   const dest=$(link.hash);
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+   document.querySelectorAll('.langs a').forEach(a=>a.hash=link.hash);
+   dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});
+   dest.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ };
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
+ new ResizeObserver(request).observe($('#main'));highlight();
 })();
 // Begin decoding the illustration before it scrolls into view.
 if('IntersectionObserver' in window){
