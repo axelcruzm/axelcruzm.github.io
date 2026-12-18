@@ -1,0 +1,113 @@
+#home .home-stage,#home .play-home{margin:0;padding:0;min-height:100vh;min-height:100dvh}
+#home .play-home{overflow:clip}
+#home .game-launch{max-width:94vw}
+@media(max-height:350px){
+ #home .game-launch{min-height:0;padding:10px 18px}
+ #home .game-launch h2{font-size:22px;margin-block:6px}
+ #home .launch-channels,#home .launch-orbit{margin-block:6px}
+ #home .launch-orbit b{width:34px;height:34px}
+}
+#game-dialog,#specialty-modal,#support-modal,#reward-modal{max-height:calc(100dvh - 12px);max-width:calc(100vw - 12px)}
+#game-dialog{width:min(1000px,100vw - 14px);padding:clamp(6px,1.4vh,16px)}
+#game-dialog .game-dialog-bar{padding:0 0 5px}
+#game-dialog .task-workbench{padding:clamp(5px,1.1vh,14px) clamp(8px,1.6vw,18px)}
+#game-dialog .artifact-object{max-width:clamp(45px,10vh,100px)}
+#game-dialog .task-editor #task-card{padding-block:clamp(5px,1.15vh,15px)}
+#game-dialog .specialties-label{margin:7px 0 3px}
+#game-dialog .task-invitation{gap:8px}
+#game-dialog #task-instruction{margin:0}
+#game-dialog .game-status-row{margin-top:4px}
+#game-dialog .round-score{margin-top:3px}
+#game-dialog .round-rule{margin-top:3px}
+#game-dialog #quick-teams{margin-top:3px}
+#specialty-modal .specialty-body{padding-block:clamp(8px,3vh,34px)}
+@media(max-height:740px){
+ #game-dialog .console-chrome{min-height:0;padding-block:3px}
+ #game-dialog .game-dialog-bar h2,#game-dialog .game-dialog-bar h2 span{display:inline;font-size:17px}
+ #game-dialog .game-dialog-bar button{height:32px;width:32px}
+ #game-dialog .task-editor .task-card,#game-dialog .code-task-line{min-height:0}
+ #game-dialog .task-editor .editor-toolbar,#game-dialog .editor-status{padding-block:3px;min-height:0}
+ #game-dialog .task-access{margin-block:3px}
+ #game-dialog .task-workbench #task-instruction{font-size:clamp(17px,3.4vh,26px)}
+ #game-dialog .artifact-object{max-width:8vh}
+ #game-dialog .specialties-label{margin-top:3px}
+ #game-dialog .task-invitation{gap:5px}
+ #game-dialog .team-artifact{padding-block:1px}
+ #specialty-modal .specialty-art{min-height:0;height:clamp(70px,18vh,132px)}
+ #specialty-modal .specialty-copy h2{font-size:clamp(30px,7vh,54px)}
+ #specialty-modal .specialty-copy :is(h3,p,ul){margin-block:7px}
+ #specialty-modal .specialty-copy li{padding-block:5px}
+ #reward-modal .reward-layout{min-height:0}
+ #reward-modal .reward-copy{padding-block:20px}
+}
+@media(max-height:540px) and (min-width:540px){
+ #game-dialog .task-workbench{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:14px;align-items:center}
+ #game-dialog .task-invitation{display:flex;flex-direction:column;grid-row:1/4;grid-column:1;align-items:stretch}
+ #game-dialog #task-instruction br{display:none}
+ #game-dialog #task-instruction span:before{content:' '}
+ #game-dialog .specialties-label,#game-dialog .task-teams,#game-dialog .game-status-row{grid-column:2}
+ #game-dialog .round-score,#game-dialog .round-rule,#game-dialog .game-bottom{grid-column:1/-1}
+ #game-dialog #quick-teams{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #game-dialog #quick-teams button{display:flex;align-items:center;justify-content:center;min-height:29px;font-size:9px}
+ #game-dialog #quick-teams button i{width:12px}
+ #game-dialog .artifact-object{max-width:10vh}
+ #game-dialog .task-teams{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #game-dialog .artifact-name{font-size:10px}
+ #game-dialog .artifact-arrow,#game-dialog .artifact-number{display:none}
+ #game-dialog .specialties-label p{font-size:10px}
+ #specialty-modal .specialty-body{display:grid;grid-template-columns:26% 1fr;gap:12px;padding:6px 15px}
+ #specialty-modal .specialty-art{height:42vh}
+ #specialty-modal .specialty-copy :is(p,li,h3){font-size:12px;margin-block:3px;line-height:1.25}
+ #specialty-modal .specialty-copy li{padding-block:2px}
+ #specialty-modal .specialty-copy ul{margin-block:3px}
+ #specialty-modal .specialty-toolbar,#specialty-modal .specialty-bottom{padding-block:3px;min-height:0}
+ #reward-modal .reward-layout{display:grid;grid-template-columns:32% 1fr}
+ #reward-modal .reward-copy h2,#support-modal h2{font-size:38px}
+ #reward-modal .reward-copy>*{margin-block:4px}
+ #support-modal{padding-block:14px}
+}
+@media(max-height:680px){
+ #specialty-modal .specialty-copy li{padding-block:0;margin-bottom:4px}
+ #specialty-modal .specialty-toolbar,#specialty-modal .specialty-bottom{padding-block:3px}
+ #specialty-modal .specialty-copy p,#specialty-modal .specialty-copy ul{line-height:1.36}
+ #specialty-modal .specialty-copy .specialty-proof{padding-block:7px}
+ #specialty-modal .specialty-art{height:14vh}
+ #game-dialog #quick-teams button{min-height:34px}
+ #game-dialog .game-dialog-bar h2{white-space:normal}
+ #game-dialog .team-artifact .artifact-object{max-width:7vh}
+ #game-dialog .task-editor #task-card{padding-block:6px}
+ #game-dialog .specialties-label p{line-height:1.15}
+ #game-dialog .task-teams{row-gap:1px}
+ #game-dialog .task-editor .editor-status{padding-block:2px}
+}
+@media(max-height:550px) and (min-width:540px){
+ #reward-modal .reward-copy{padding:13px 28px}
+ #reward-modal .reward-tip{font-size:14px}
+ #reward-modal .reward-tip strong{font-size:clamp(36px,12vh,62px)}
+ #reward-modal .reward-keepsake{min-height:0}
+ #reward-modal .reward-keepsake img{height:18vh;width:18vh}
+ #reward-modal .reward-next{padding:8px 12px;min-height:34px}
+ #reward-modal .reward-replay{padding-block:4px}
+ #reward-modal .reward-art{position:relative;inset:auto;width:100%;height:100%}
+ #specialty-modal .specialty-art{height:40vh}
+ #specialty-modal .specialty-copy h2{font-size:28px}
+ #specialty-modal .specialty-copy h3{max-width:none}
+ #specialty-modal .specialty-copy :is(a,blockquote){padding-block:5px;margin-block:4px}
+ #specialty-modal .specialty-copy :is(li,p){line-height:1.22;font-size:11px}
+ #specialty-modal .specialty-copy .eyebrow{font-size:9px}
+ #specialty-modal .specialty-art .fine{display:none}
+}
+@media(max-width:540px){
+ #reward-modal .reward-tip strong{font-size:min(20vw,96px)}
+ #specialty-modal .specialty-copy h2{overflow-wrap:anywhere}
+}
+@media(max-height:740px){
+ #specialty-modal .specialty-copy h2{font-size:clamp(28px,5.6vh,42px)}
+}
+@media(min-width:701px) and (max-height:740px){
+ #specialty-modal .specialty-art{height:auto}
+ #specialty-modal #energy-slot{width:min(100%,40dvh);height:auto;aspect-ratio:1}
+}
+@media(max-width:700px) and (max-height:740px){
+ #specialty-modal #energy-slot{width:min(100%,24vh);height:100%;min-height:0}
+}

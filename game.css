@@ -1,1 +1,6 @@
 body{background:#0b131b}.game-stage iframe{border:0;width:100%;height:calc(100svh - var(--mast-height));display:block}.visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.game-stage,.game-stage iframe{min-height:0;height:100%}
+body.playing #mast{display:none}
+body.playing .game-stage{grid-row:1/-1}
+@media(max-height:520px){.nav-inner{height:74px}#mast .langs{top:0}}

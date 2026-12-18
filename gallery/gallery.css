@@ -35,3 +35,19 @@
 .web-caption p {line-height:1.5;color:#565a64;}
 .web-caption .web-go {border:1px solid #d7d9de;border-radius:4px;color:#24262d;background:white;font-size:.875rem;}
 .web-piece:is(:hover,:focus-visible) .web-go {background:var(--cobalt);color:white;border-color:var(--cobalt);}
+
+/* First row introduces the lead site and the studio. */
+@media(min-width:831px){
+ .web-wall{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .web-piece{grid-column:span 2}
+ .piece-rosela{grid-column:span 4}
+ .web-piece:nth-child(3),.piece-valkiria{grid-column:span 3}
+ .web-piece:nth-child(-n+2) .web-print{height:clamp(260px,27vw,440px)}
+ .web-piece:is(:nth-child(3),.piece-valkiria) .web-print{height:clamp(220px,21vw,350px)}
+}
+.web-caption h2{overflow-wrap:anywhere}
+.piece-rosela .web-caption h2{font-size:clamp(1.6rem,2.8vw,3rem);line-height:1}
+.piece-rosela .web-go{background:var(--amber);border-color:var(--amber)}
+.piece-rag .rag-mark{font-size:clamp(2.6rem,5vw,5rem)}
+@media(max-width:830px){.piece-rosela .web-print{height:clamp(240px,52vw,380px);aspect-ratio:auto}}
+@media(max-width:1230px){.web-caption{flex-wrap:wrap}}
