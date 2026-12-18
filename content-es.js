@@ -285,7 +285,8 @@ const portfolio = {
       "value": "24",
       "unit": "episodios de formato largo",
       "story": "Creé este proyecto independiente de análisis cinematográfico. Escribí guiones, produje episodios y publiqué la serie en YouTube y Spotify.",
-      "asset": "assets/case/cph-cover.svg"
+      "asset": "assets/case/cph-logo.webp",
+      "link": {"href":"https://www.youtube.com/@cineparahuevones","label":"Ver el canal en YouTube"}
     },
     {
       "id": "web",

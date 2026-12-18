@@ -20,6 +20,18 @@ function showCases(title, ids, metric) {
       link.href = c.link.href;
       link.textContent = c.link.label;
       link.className = 'case-link';
+      if (c.id === 'cine') {
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        const logo=link.cloneNode(false);
+        logo.className='channel-logo';
+        logo.setAttribute('aria-label',c.name+' · YouTube');
+        const img=row.querySelector('img');
+        img.alt=c.name;
+        img.replaceWith(logo);
+        logo.append(img);
+        link.textContent+=' ↗︎';
+      }
       row.querySelector('.case-text').append(link);
     }
     section.append(row);

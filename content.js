@@ -285,7 +285,8 @@ const portfolio = {
       "value": "24",
       "unit": "long-form episodes",
       "story": "I created this independent film-analysis project. I wrote scripts, produced the episodes and published the series across YouTube and Spotify.",
-      "asset": "assets/case/cph-cover.svg"
+      "asset": "assets/case/cph-logo.webp",
+      "link": {"href":"https://www.youtube.com/@cineparahuevones","label":"Watch on YouTube"}
     },
     {
       "id": "web",

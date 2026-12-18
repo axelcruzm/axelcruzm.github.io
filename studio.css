@@ -178,3 +178,12 @@ summary{cursor:pointer;font-weight:700}.readall article,.readall>p{padding:.9rem
  #work-links a{width:155px;min-height:44px;padding-right:15px}
  #work-links span{position:static;transform:none;opacity:1}
 }
+
+.pic-cine .case-pic,.pic-cine .case-pic img{object-fit:contain;background:#fff}
+.pic-cine .channel-logo{display:block;position:absolute;inset:0}
+.pic-cine .case-pic .channel-logo img{padding:5%;transition:transform .25s ease}
+.pic-cine .channel-logo:focus-visible{outline:3px solid var(--cobalt);outline-offset:-4px}
+.pic-cine .case-link{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.25em}
+@media(prefers-reduced-motion:no-preference){.pic-cine .channel-logo:hover img{transform:scale(1.045)}}
+@media(min-width:761px){#contact img{top:auto;bottom:0;height:94%;width:auto;max-width:42%;object-position:bottom center}}
+@media(max-width:760px){#contact img{height:auto;width:min(80%,390px)}}
