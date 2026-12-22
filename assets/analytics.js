@@ -4,7 +4,7 @@
   const ID = "G-WQ5RT0GT5M";
   const ENABLED = true;
   const allowedHosts = ["axelcruzm.com", "www.axelcruzm.com", "axelcruzm.github.io"];
-  if (!allowedHosts.includes(location.hostname) || !ENABLED) return;
+  if (window.self !== window.top || !allowedHosts.includes(location.hostname) || !ENABLED) return;
   const storageKey = "ac-analytics-consent-v1";
   const disableKey = "ga-disable-" + ID;
   const lang = document.documentElement.lang.toLowerCase().startsWith("es");
