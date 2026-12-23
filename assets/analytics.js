@@ -3,20 +3,21 @@
   "use strict";
   const ID = "G-WQ5RT0GT5M";
   const ENABLED = true;
-  const allowedHosts = ["axelcruzm.com", "www.axelcruzm.com", "axelcruzm.github.io"];
+  const allowedHosts = ["axelcruzm.com", "www.axelcruzm.com"];
   if (window.self !== window.top || !allowedHosts.includes(location.hostname) || !ENABLED) return;
   const storageKey = "ac-analytics-consent-v1";
   const disableKey = "ga-disable-" + ID;
   const lang = document.documentElement.lang.toLowerCase().startsWith("es");
   const T = lang ? {
-    title: "Estadísticas opcionales", message: "Con tu permiso usamos Google Analytics para conocer las visitas y mejorar el sitio. Puedes rechazarlo y seguir navegando.",
+    title: "Estadísticas opcionales", message: "Con tu permiso usamos cookies de Google Analytics para medir visitas, descargas y clics de contacto. Puedes rechazarlo y seguir navegando.",
     accept: "Aceptar estadísticas", decline: "Rechazar", settings: "Preferencias de estadísticas"
   } : {
-    title: "Optional analytics", message: "With your permission, we use Google Analytics to understand visits and improve this site. You can decline and continue browsing.",
+    title: "Optional analytics", message: "With your permission, we use Google Analytics cookies to measure visits, downloads and contact clicks. You can decline and continue browsing.",
     accept: "Accept analytics", decline: "Decline", settings: "Analytics preferences"
   };
   const path = location.pathname.replace(/index\.html$/, "");
-  const safePage = true;
+  const safePage = ["/","/index-es","/work","/work-es","/webs","/webs-es","/game","/game-es"].includes(path.replace(/\.html$/, ""));
+  if (!safePage) return;
   let started = false;
   let paused = false;
   let current = null;
@@ -52,6 +53,16 @@
     document.head.appendChild(tag);
   }
   
+  document.addEventListener("click", function(event) {
+    if (!started || window[disableKey] || read() !== "allow") return;
+    const link = event.target.closest?.("a[href]");
+    if (!link) return;
+    const action = link.protocol === "mailto:" ? "email_click" :
+      link.hostname === "www.linkedin.com" ? "linkedin_click" :
+      link.origin === location.origin && /\/[^/]*(?:resume|cv)[^/]*\.pdf$/i.test(link.pathname) ? "resume_click" :
+      link.origin === location.origin && /^\/(vox|bruma|pulso|nexo|valkiria-demo|rag)\//.test(link.pathname) ? "demo_open" : "";
+    if (action) window.gtag("event", action, {send_to:ID, page_location:location.origin+path, page_referrer:cleanReferrer()});
+  },true);
   function ui() {
     const existing = document.getElementById("site-analytics-choice");
     if (existing) { existing.remove(); return; }
