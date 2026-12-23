@@ -318,3 +318,10 @@ html[lang=es] #title{font-size:min(6vw,12svh,112px)}
 .service-photo[data-media=portrait] img[src*="gaby"]{object-position:50% 44%}
 .service-photo figcaption[hidden]{display:none}
 @media(max-width:520px){.masthead .studio-tag{display:none}#site-lang{margin-left:auto}html[lang=es] #title{font-size:7vw}.service-signature{flex-wrap:wrap;justify-content:center}}
+
+.service-photo[data-media=art] img[src*="art0.webp"]{object-position:50% 69%}
+.service-photo[data-media=art] img[src*="art2.webp"]{object-position:50% 41%}
+@media(max-width:650px){
+ .service-photo[data-media=art]{height:clamp(175px,53vw,290px);max-height:none}
+ .service-photo[data-media=art] img[src*="art0.webp"]{object-position:50% 78%}
+}

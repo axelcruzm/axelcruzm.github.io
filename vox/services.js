@@ -5,11 +5,11 @@
   const founder={src:'joanna.webp',alt:'Joanna Nichols',kind:'portrait'};
   const services=[
     {title:'Writing',summary:'Turn an idea into a script that sounds natural out loud and gives the audience a reason to listen.',
-      facts:[['You bring','Your goal, audience and anything already on the page.'],['We shape','The message, structure and voice for the format.'],['You get','A script ready to review and take into production.']],media:{src:'art0.webp',kind:'art'}},
+      facts:[['You bring','Your goal, audience and anything already on the page.'],['We shape','The message, structure and voice for the format.'],['You get','A script ready to review and take into production.']],media:{src:'art0.webp?v=231203',kind:'art'}},
     {title:'Editing',summary:'Keep what makes the writing yours. Tighten what gets in the way.',
-      facts:[['We refine','Structure, clarity, rhythm and consistency.'],['We check','Grammar, tone and how the copy reads aloud.'],['You get','A polished text that keeps your point of view.']],media:{src:'art1.webp',kind:'art'}},
+      facts:[['We refine','Structure, clarity, rhythm and consistency.'],['We check','Grammar, tone and how the copy reads aloud.'],['You get','A polished text that keeps your point of view.']],media:{src:'art1.webp?v=231203',kind:'art'}},
     {title:'Translation',summary:'Carry the meaning, tone and intent across Spanish and English so the message feels at home in both.',
-      facts:[['We adapt','Idioms, cultural references and phrasing for the audience.'],['For audio','We check how the translated script reads and sounds.'],['You get','A script ready for review, recording or publication.']],media:{src:'art2.webp',kind:'art'}},
+      facts:[['We adapt','Idioms, cultural references and phrasing for the audience.'],['For audio','We check how the translated script reads and sounds.'],['You get','A script ready for review, recording or publication.']],media:{src:'art2.webp?v=231203',kind:'art'}},
     {title:'Audio Production',summary:'Take your script from the right voice to a finished track in Spanish, English or both.',
       facts:[['Before recording','Cast and direct the voice to fit the brief.'],['In the studio','Record the read and agreed variations.'],['Before delivery','Edit, mix and check the final audio for its intended use.']],media:founder},
     {title:'Let’s talk.',summary:'Tell us what you’re making and where you need a hand. We’ll figure out the next step together.',
