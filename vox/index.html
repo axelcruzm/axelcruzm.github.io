@@ -8,11 +8,13 @@
 <title>VOX ET VERITAS · Voiceover production house</title>
 <meta name="description" content="Explore English and Spanish voice samples and request a production quote from VOX ET VERITAS.">
 <link rel="preload" as="image" href="quill/vox-pluma-poster.webp">
-<link rel="stylesheet" href="studio.css?v=15">
-<script src="voices.js" defer></script>
+<link rel="stylesheet" href="studio.css?v=2312">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;display=swap">
+<script src="language.js?v=2312" defer></script>
+<script src="voices.js?v=2312" defer></script>
 <script src="inkwell.js" defer></script>
-<script src="studio.js?v=14" defer></script>
-<script src="services.js?v=11" defer></script>
+<script src="studio.js?v=2312" defer></script>
+<script src="services.js?v=2312" defer></script>
 
 <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
@@ -36,7 +38,7 @@
 <header class="masthead">
  <a class="logo" href="./" aria-label="Vox et Veritas studio home"><img src="assets/vox-navy.png" alt="VOX ET VERITAS" width="2048" height="603"></a>
  <div class="studio-tag"><svg aria-hidden="true"><use href="#i-wave"></use></svg><span>VOICE STUDIO</span></div>
-</header>
+<button type="button" id="site-lang"><span lang="en">EN</span> / <span lang="es">ES</span></button></header>
 
 <section class="headline" aria-labelledby="title">
  <h1 id="title"><span class="headline-line">Audio <span class="headline-accent">Voiceover</span></span> <span class="headline-line"><span class="headline-accent">Production</span> House</span></h1>
@@ -65,7 +67,7 @@
    <canvas id="ink-scene" aria-hidden="true"></canvas>
    <div id="ink-controls" class="ink-controls"></div>
   </div> </div>
- <p id="sample-note" class="sample-note">Prototype audio · Not VOX talent</p>
+ <p id="sample-note" class="sample-note">AI voice demos · Fictional names</p>
  <p id="audio-status" class="sr" aria-live="polite" role="status"></p>
  <audio id="audio" preload="none"></audio>
 </section>
@@ -124,7 +126,7 @@
  <div class="service-sheet">
   <figure class="service-photo" id="service-photo" data-media="art">
    <img id="service-image" alt="" decoding="async">
-   <figcaption id="service-caption" hidden><strong>Jhoana Nichols</strong><span>Founder · VOX ET VERITAS</span></figcaption>
+   <figcaption id="service-caption" hidden><strong>Joanna Nichols</strong><span>Founder · VOX ET VERITAS</span></figcaption>
   </figure>
   <div class="service-panel">
    <div class="service-top"><span class="service-index" id="service-index"></span><button type="button" class="remove" id="close-services" aria-label="Close services"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
@@ -145,3 +147,4 @@
 <noscript><p><a href="https://voxetveritas.com/contact-us/">Request a quote from VOX.</a></p></noscript>
 </body>
 </html>
+
