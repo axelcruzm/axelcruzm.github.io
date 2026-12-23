@@ -46,7 +46,7 @@
     $('service-prev').disabled=index===0;
     $('service-next').disabled=last;
     $('service-progress').textContent=String(index+1).padStart(2,'0')+' / '+String(services.length).padStart(2,'0');
-    book.hidden=!last;book.textContent=BOOKING_URL?'Book a Virtual Meeting':tr('Request a Virtual Meeting','Solicitar una reunión virtual');
+    book.hidden=!last;book.textContent=BOOKING_URL?'Book a Virtual Meeting':tr('Request a Meeting','Solicitar una reunión');
     $('service-story').classList.remove('arriving');
     requestAnimationFrame(()=>$('service-story').classList.add('arriving'));
   }

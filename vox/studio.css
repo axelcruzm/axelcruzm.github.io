@@ -325,3 +325,26 @@ html[lang=es] #title{font-size:min(6vw,12svh,112px)}
  .service-photo[data-media=art]{height:clamp(175px,53vw,290px);max-height:none}
  .service-photo[data-media=art] img[src*="art0.webp"]{object-position:50% 78%}
 }
+
+/* Brand and production title */
+.masthead .headline-deck{margin:0}
+.headline{width:100%;max-width:1580px;margin:0 auto;padding:clamp(18px,4svh,48px) 0 clamp(12px,2svh,24px);display:grid;grid-template-columns:34% 61%;gap:5%;align-items:center;container-type:inline-size}
+.headline .logo{width:100%;padding:0}
+.headline #title,html[lang=es] .headline #title{font-size:min(5.55cqw,10.8svh);line-height:1.01;text-align:left}
+html[lang=es] .headline #title{font-size:min(5.05cqw,10svh)}
+#studio-intro-title span{display:block}
+#studio-intro-title .brand-name{white-space:nowrap}
+.studio-intro{container-type:inline-size}
+#studio-intro-title{font-size:min(1em,10cqw)}
+@media(min-width:1100px){.headline{min-height:min(32svh,310px)}}
+@media(max-width:650px){
+ .masthead .studio-tag{display:none}
+ .masthead .headline-deck{font-size:clamp(12px,3.65vw,18px);gap:6px}
+ .masthead .headline-mark{width:6vw}
+ .headline{display:flex;align-items:center;gap:16px;padding:20px 0 6px}
+ .headline .logo{width:min(73%,305px)}
+ .headline #title,html[lang=es] .headline #title{font-size:8.6cqw;text-align:center}
+ html[lang=es] .headline #title{font-size:8cqw}
+ .headline-line{white-space:nowrap}
+ #studio-intro-title{text-align:center}
+}

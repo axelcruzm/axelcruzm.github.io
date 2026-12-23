@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#f2f0ea">
 
 <title>VOX ET VERITAS · Voiceover production house</title>
-<meta name="description" content="Explore English and Spanish voice samples and request a production quote from VOX ET VERITAS.">
+<meta name="description" content="Explore English and Spanish voice samples and request a meeting from VOX ET VERITAS.">
 <link rel="preload" as="image" href="quill/vox-pluma-poster.webp">
-<link rel="stylesheet" href="studio.css?v=231203">
+<link rel="stylesheet" href="studio.css?v=231224">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;display=swap">
-<script src="language.js?v=2312" defer></script>
-<script src="voices.js?v=2312" defer></script>
+<script src="language.js?v=231224" defer></script>
+<script src="voices.js?v=231224" defer></script>
 <script src="inkwell.js" defer></script>
-<script src="studio.js?v=2312" defer></script>
-<script src="services.js?v=231203" defer></script>
+<script src="studio.js?v=231224" defer></script>
+<script src="services.js?v=231224" defer></script>
 
 <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
@@ -36,16 +36,17 @@
 <main class="studio-main" aria-label="VOX voiceover studio">
 <div class="page">
 <header class="masthead">
- <a class="logo" href="./" aria-label="Vox et Veritas studio home"><img src="assets/vox-navy.png" alt="VOX ET VERITAS" width="2048" height="603"></a>
+ <div class="headline-deck">
+  <svg class="headline-mark" viewBox="0 0 50 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 7v2m5-4v6m5-8v10m5-11v12" stroke-width="1.85"/><path d="M24 8div5" stroke-width=".85"/></svg>
+  <span>Premium Spanish &amp; English</span>
+ </div>
  <div class="studio-tag"><svg aria-hidden="true"><use href="#i-wave"></use></svg><span>VOICE STUDIO</span></div>
 <button type="button" id="site-lang"><span lang="en">EN</span> / <span lang="es">ES</span></button></header>
 
 <section class="headline" aria-labelledby="title">
+ <a class="logo" href="./" aria-label="Vox et Veritas studio home"><img fetchpriority="high" src="assets/vox-navy.png" alt="VOX ET VERITAS" width="2048" height="603"></a>
  <h1 id="title"><span class="headline-line">Audio <span class="headline-accent">Voiceover</span></span> <span class="headline-line"><span class="headline-accent">Production</span> House</span></h1>
- <h2 class="headline-deck">
-  <svg class="headline-mark" viewBox="0 0 50 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 7v2m5-4v6m5-8v10m5-11v12" stroke-width="1.85"/><path d="M24 8h25" stroke-width=".85"/></svg>
-  <span>Premium Spanish &amp; English</span>
- </h2>
+ 
 </section>
 
 <section class="listening" aria-labelledby="listen-title">
@@ -82,20 +83,20 @@
   </nav>
   <p class="service-line">A comprehensive solution for content that really connects.</p>
  </div>
- <div class="dock" aria-label="Quote console">
+ <div class="dock" aria-label="Meeting request">
   <div class="dock-reference" id="dock-reference">
    <span id="dock-text" class="sr" aria-live="polite"></span>
    <button type="button" class="ink-swatch" id="clear-voice" aria-label="Remove selected voice" disabled>
     <span class="ink-fill" aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-close"></use></svg>
    </button>
   </div>
-  <button type="button" class="cta" id="quote-button">Request a Quote</button>
+  <button type="button" class="cta" id="quote-button">Request a Meeting</button>
  </div>
 </footer>
 </div>
 <section class="studio-aside" aria-labelledby="studio-intro-title">
  <div class="studio-intro">
-  <h2 id="studio-intro-title">We are VOX ET VERITAS.</h2>
+  <h2 id="studio-intro-title"><span>We are</span> <span class="brand-name">VOX ET VERITAS.</span></h2>
   <p>We bring stories to life with the right voice, in Spanish and English.</p>
   <p>From the first line to the final mix, we make sure your message sounds like you.</p>
  </div>
@@ -111,13 +112,13 @@
 
 <dialog id="quote-dialog" aria-labelledby="quote-title">
  <form id="quote-form" class="quote-form">
-  <div class="dialog-top"><img src="assets/vox-navy.png" alt="VOX ET VERITAS" width="2048" height="603"><button type="button" id="close-quote" class="remove" aria-label="Close quote form"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
-  <h2 id="quote-title">Request a Quote</h2>
+  <div class="dialog-top"><img src="assets/vox-navy.png" alt="VOX ET VERITAS" width="2048" height="603"><button type="button" id="close-quote" class="remove" aria-label="Close meeting form"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+  <h2 id="quote-title">Request a Meeting</h2>
   <p id="quote-reference" class="quote-reference" hidden></p>
   <label for="project">What You have in mind</label>
   <textarea id="project" rows="3" required maxlength="1800" placeholder="Project type, audience, and where the content will be used"></textarea>
   <div class="quote-fields"><div><label for="quote-language">Project language</label><select id="quote-language"><option value="Spanish">Spanish</option><option value="English">English</option><option value="Spanish &amp; English">Spanish &amp; English</option><option value="To be decided">Not sure yet</option></select></div><div><label for="deadline">Target delivery <span>Optional</span></label><input type="text" id="deadline" maxlength="80" placeholder="e.g. December 12"></div></div>
-  <div class="quote-actions"><button type="submit" class="cta" id="prepare-brief">Prepare Quote Brief</button></div>
+  <div class="quote-actions"><button type="submit" class="cta" id="prepare-brief">Prepare Meeting Request</button></div>
   <div id="brief-result" hidden><label for="prepared-brief">Your brief</label><textarea id="prepared-brief" readonly rows="4"></textarea><div class="quote-actions"><a class="cta email-draft" id="email-draft">Open email draft</a><button type="button" class="copy" id="copy-brief">Copy brief</button></div></div>
   <p id="quote-status" class="quote-status" role="status" aria-live="polite"></p>
  </form>
@@ -144,7 +145,7 @@
   </div>
  </div>
 </dialog>
-<noscript><p><a href="https://voxetveritas.com/contact-us/">Request a quote from VOX.</a></p></noscript>
+<noscript><p><a href="https://voxetveritas.com/contact-us/">Request a meeting with VOX.</a></p></noscript>
 </body>
 </html>
 

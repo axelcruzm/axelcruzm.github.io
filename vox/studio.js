@@ -7,7 +7,7 @@
   const status=$('audio-status'), quoteStatus=$('quote-status');
   const holder=$('ink-controls'), scene=globalThis.VOX_INK.create($('ink-scene'));
   if(!scene)grid.classList.add('ink-fallback');
-  let requestMode='quote';
+  
   const languageNames={get es(){return tr('Spanish','Español')},get en(){return tr('English','Inglés')}};
   const genderNames={get women(){return tr('woman','mujer')},get men(){return tr('man','hombre')}};
 
@@ -76,7 +76,7 @@
   function select(v){
     selected=identity(selected)===v.id?null:v;
     refreshDock();
-    note(selected?sayLabel(v)+tr(' added to the quote.',' se agregó a la cotización.'):tr('Voice reference removed.','Voz eliminada.'));
+    note(selected?sayLabel(v)+tr(' added to the meeting request.',' se agregó a la solicitud.'):tr('Voice reference removed.','Voz eliminada.'));
   }
   function makeCard(v,slot){
     const el=tag('div',{class:'capsule'}), hit=tag('span',{class:'ink-hit','aria-hidden':'true'}), play=tag('button',{type:'button',class:'play'}), pick=tag('button',{type:'button',class:'pick'});
@@ -140,7 +140,7 @@
     }catch(e){
       if(run!==serial)return;
       clearEngine();
-      updateCaption(tr('Audio could not play. You can still request a quote.','Audio no disponible. Puedes solicitar una cotización.'));
+      updateCaption(tr('Audio could not play. You can still request a meeting.','Audio no disponible. Puedes solicitar una reunión.'));
       note(tr('This audio could not play.','No se pudo reproducir el audio.'));
     }
   }
@@ -184,12 +184,11 @@
     }
     return tr('Voice demo: ','Demo de voz: ')+selected.name+' · '+selected.id+' · '+languageNames[selected.lang]+' · '+genderNames[selected.gender]+'.';
   }
-  function openRequest(mode){
-    requestMode=mode;
+  function openMeeting(){
     if(active){clearEngine();updateCaption()}
-    const meeting=mode==='meeting';
-    $('quote-title').textContent=meeting?tr('Request a Virtual Meeting','Solicitar una reunión virtual'):tr('Request a Quote','Solicitar cotización');
-    $('prepare-brief').textContent=meeting?tr('Prepare Meeting Request','Preparar solicitud de reunión'):tr('Prepare Quote Brief','Preparar solicitud');
+
+    $('quote-title').textContent=tr('Request a Meeting','Solicitar una reunión');
+    $('prepare-brief').textContent=tr('Prepare Meeting Request','Preparar solicitud de reunión');
     const voiceRef=describeSelection();
     const reference=$('quote-reference');
     reference.textContent=voiceRef;reference.hidden=!voiceRef;
@@ -197,8 +196,8 @@
     $('brief-result').hidden=true;quoteStatus.textContent='';
     dialog.showModal();
   }
-  $('quote-button').onclick=()=>openRequest('quote');
-  document.addEventListener('vox:meeting',()=>openRequest('meeting'));
+  $('quote-button').onclick=openMeeting;
+  document.addEventListener('vox:meeting',openMeeting);
   document.addEventListener('vox:services',()=>{if(active){clearEngine();updateCaption()}});
   $('close-quote').onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -207,10 +206,10 @@
     const about=$('project').value.trim();
     if(!about){$('project').focus();quoteStatus.textContent=tr('Enter a short description before preparing your request.','Escribe una breve descripción para preparar tu solicitud.');return;}
     const deadline=$('deadline').value.trim()||'Flexible';
-    const meeting=requestMode==='meeting', voiceRef=describeSelection(true);
-    const brief=[tr('Hello VOX ET VERITAS,','Hola, VOX ET VERITAS:'),'',meeting?tr('I’d like to arrange a virtual meeting to discuss this project:','Me gustaría agendar una reunión virtual para hablar de este proyecto:'):tr('I’d like a quote for this project:','Me gustaría cotizar este proyecto:'),about,'',tr('Project language: ','Idioma del proyecto: ')+$('quote-language').selectedOptions[0].textContent,tr('Target delivery: ','Fecha de entrega: ')+deadline,...(voiceRef?[voiceRef]:[]),'',tr('Thank you.','Gracias.')].join('\n');
+    const voiceRef=describeSelection(true);
+    const brief=[tr('Hello VOX ET VERITAS,','Hola, VOX ET VERITAS:'),'',tr('I’d like to arrange a virtual meeting to discuss this project:','Me gustaría agendar una reunión virtual para hablar de este proyecto:'),about,'',tr('Project language: ','Idioma del proyecto: ')+$('quote-language').selectedOptions[0].textContent,tr('Target delivery: ','Fecha de entrega: ')+deadline,...(voiceRef?[voiceRef]:[]),'',tr('Thank you.','Gracias.')].join('\n');
     $('prepared-brief').value=brief;
-    $('email-draft').href='mailto:jnichols@voxetveritas.com?subject='+encodeURIComponent(meeting?tr('VOX · Virtual meeting request','VOX · Solicitud de reunión'):tr('VOX · Quote request','VOX · Solicitud de cotización'))+'&body='+encodeURIComponent(brief);
+    $('email-draft').href='mailto:jnichols@voxetveritas.com?subject='+encodeURIComponent(tr('VOX · Virtual meeting request','VOX · Solicitud de reunión'))+'&body='+encodeURIComponent(brief);
     $('brief-result').hidden=false;
     quoteStatus.textContent=tr('Brief ready. Nothing has been sent.','Solicitud lista. Aún no se ha enviado.');
     $('prepared-brief').focus();
