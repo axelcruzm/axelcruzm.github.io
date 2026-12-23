@@ -175,10 +175,10 @@ dialog::backdrop{background:#1f3b4d9e}
 .service-photo::after{content:"";position:absolute;z-index:2;inset:13px;border:1px solid #ffffff69;pointer-events:none}
 .service-photo img{position:absolute;display:block}
 .service-photo[data-media=art] img{width:min(46%,201px);height:52%;object-fit:contain}
-.service-photo[data-media=portrait] img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 17%}
-.service-photo figcaption{position:absolute;inset:auto 0 0;z-index:1;display:grid;gap:3px;padding:28px 26px 24px;background:linear-gradient(transparent,#102b3ce6);color:#fff}
-.service-photo figcaption strong{font:italic 600 clamp(1rem,2vw,1.4rem) var(--serif)}
-.service-photo figcaption span{font:600 .67rem var(--mono);letter-spacing:.09em;text-transform:uppercase}
+
+
+
+
 .service-panel{display:grid;grid-template-rows:48px 1fr auto;padding:clamp(16px,3.5vw,45px);background:linear-gradient(135deg,#fff9,#fff0),url(paper.svg),#eef4fa;background-blend-mode:normal,soft-light,normal}
 .service-top,.service-controls{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .service-index,#service-progress{font:650 .72rem var(--mono);letter-spacing:.11em;color:var(--muted)}
@@ -225,8 +225,8 @@ dialog::backdrop{background:#1f3b4d9e}
  .ink-swatch{width:43px;height:43px}
  .service-sheet{grid-template-columns:1fr;min-height:0}
  .service-photo{min-height:150px;height:35vw;max-height:240px}
- .service-photo[data-media=portrait] img{object-position:50% 10%}
- .service-photo figcaption{padding:18px 22px}
+
+
  .service-panel{padding:14px 17px;grid-template-rows:35px 1fr auto}
  .service-story{padding:12px 0}
  .service-summary{margin-bottom:11px}
@@ -247,7 +247,7 @@ dialog::backdrop{background:#1f3b4d9e}
 .studio-intro p{margin:.78em 0 0;text-wrap:pretty}
 .studio-quill-wrap{display:block;justify-self:center;width:100%;max-width:435px;pointer-events:none}
 .studio-quill{display:block;width:100%;height:auto}
-.service-photo[data-media=seal] img{width:min(49%,208px);height:56%;object-fit:contain}
+
 @media(min-width:1100px){
  .studio-aside{position:absolute;inset:0;display:block;padding:0;background:none;pointer-events:none}
  .studio-intro{position:absolute;top:clamp(238px,44.1svh,433px);left:clamp(33px,5.95vw,116px);width:clamp(159px,15.2vw,288px);font-size:clamp(.98rem,1.31vw,1.56rem);text-align:center;pointer-events:auto}
@@ -315,8 +315,8 @@ html[lang=es] #title{font-size:min(6vw,12svh,112px)}
 .ink-controls .play .signature{font:normal 36cqw/1 'Allura','Segoe Script',cursive;transform:rotate(-5deg);white-space:nowrap}
 .ink-controls .play svg{width:clamp(9px,17cqw,15px);height:clamp(9px,17cqw,15px)}
 .service-photo[data-media=art] img{inset:0;width:100%;height:100%;object-fit:cover}
-.service-photo[data-media=portrait] img[src*="gaby"]{object-position:50% 44%}
-.service-photo figcaption[hidden]{display:none}
+
+
 @media(max-width:520px){.masthead .studio-tag{display:none}#site-lang{margin-left:auto}html[lang=es] #title{font-size:7vw}.service-signature{flex-wrap:wrap;justify-content:center}}
 
 .service-photo[data-media=art] img[src*="art0.webp"]{object-position:50% 69%}
@@ -347,4 +347,10 @@ html[lang=es] .headline #title{font-size:min(5.05cqw,10svh)}
  html[lang=es] .headline #title{font-size:8cqw}
  .headline-line{white-space:nowrap}
  #studio-intro-title{text-align:center}
+}
+
+.service-photo[data-media=art] img[src$="microphone.webp"]{object-position:57% 28%}
+.service-photo[data-media=art] img[src$="studio-wave.webp"]{object-position:50% 36%}
+@media(max-width:650px){
+ .service-photo[data-media=art]:has(img[src$="studio-wave.webp"]){height:68vw;max-height:340px}
 }
