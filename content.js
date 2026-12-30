@@ -245,7 +245,7 @@ const portfolio = {
       "value": "60+",
       "unit": "web-based training productions",
       "story": "I coordinated instructional designers, audiovisual producers and QA specialists across multiple brands. We turned subject matter experts’ input into online training and reviewed the content and learner experience before release.",
-      "asset": "assets/case/training-production.webp"
+      "asset": "assets/case/training-online.webp"
     },
     {
       "id": "hino-business",
@@ -253,7 +253,7 @@ const portfolio = {
       "value": "8+",
       "unit": "business areas supported by the LMS",
       "story": "I originated Hino’s first LMS engagement at Fentec and led discovery and negotiations with training and IT stakeholders. As the program grew, I coordinated platform updates and the creation of certification matrices for technical training, sales, service, parts, eco-driving and other areas.",
-      "asset": "assets/case/hino-concept-v11.webp"
+      "asset": "assets/case/client-focus.webp"
     },
     {
       "id": "edenred",
@@ -269,7 +269,7 @@ const portfolio = {
       "value": "170+",
       "unit": "sales enablement materials per year",
       "story": "I coordinated production of videos, animations, infographics and presentations from specialist review through brand and legal approval. I also traveled across Mexico with Kia’s team to present the sales enablement strategy to brand decision-makers.",
-      "asset": "assets/case/kia.webp"
+      "asset": "assets/case/kia-campus.webp"
     },
     {
       "id": "costco",
@@ -355,8 +355,8 @@ const portfolio = {
       "story": "I bring client, creative and technical teams together to decide where AI can help and where expert judgment matters most. My focus for 2027 is using retrieval-augmented generation (RAG) to ground answers in project documents, Model Context Protocol (MCP) to connect tools and generative AI to draft content for specialist review.",
       "asset": "assets/axel-at-work.webp",
       "link": {
-        "href": "rag/",
-        "label": "Try the case-files demo"
+        "href": "webs.html",
+        "label": "See my websites"
       }
     },
     {
