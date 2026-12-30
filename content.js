@@ -55,7 +55,7 @@ const portfolio = {
         {
           "value": "60+",
           "label": "Training productions",
-          "detail": "Coordinated web-based training for Hino’s dealer network.",
+          "detail": "Coordinated web-based training across multiple brands.",
           "icon": "book",
           "case": "hino-learning"
         },
@@ -74,7 +74,7 @@ const portfolio = {
           "case": "cine"
         },
         {
-          "value": "10+",
+          "value": "15+",
           "label": "Web experiences",
           "detail": "Led design and engineering delivery, including WordPress and Shopify sites.",
           "icon": "web",
@@ -137,7 +137,7 @@ const portfolio = {
         {
           "value": "60+",
           "label": "Learning productions",
-          "detail": "Coordinated Hino’s web-based training with production and learning specialists.",
+          "detail": "Coordinated web-based training across multiple brands.",
           "icon": "book",
           "case": "hino-learning"
         },
@@ -227,48 +227,48 @@ const portfolio = {
       "id": "recovery",
       "name": "Hino & Edenred · Platform recovery",
       "value": "14",
-      "unit": "days to restore service",
-      "story": "When training access failed, I coordinated engineering, QA, content teams and client reviewers. We prioritized login blockers, then tested the learning workflow before restoring service within 14 days. Hino and Edenred served 2,000+ and 5,000+ users respectively.",
+      "unit": "days to restore critical services",
+      "story": "When learners lost access, I coordinated engineers, QA specialists, content teams and client reviewers. We tackled login issues first, then tested the full learning workflow before restoring both platforms within 14 days. Hino served 2,000+ users and Edenred served 5,000+.",
       "asset": "assets/case/recovery.svg"
     },
     {
       "id": "hino",
       "name": "Hino Learning Management System (LMS)",
       "value": "38",
-      "unit": "dealerships across Mexico",
-      "story": "I led the platform from discovery and launch through adaptations and ongoing support. Together, training, content, design, engineering and QA delivered web, iOS and Android access for 2,000+ users, with shared requirements for certification, reporting and release acceptance.",
+      "unit": "dealerships across Mexico use the LMS",
+      "story": "I led the project from discovery through launch and continued to oversee updates and support. I brought training, content, design, engineering and QA teams together to give 2,000+ users access on the web, iOS and Android, with consistent certification and reporting requirements across all three.",
       "asset": "assets/case/hino.webp"
     },
     {
       "id": "hino-learning",
-      "name": "Hino Training Materials",
+      "name": "Training Materials",
       "value": "60+",
-      "unit": "web-based productions",
-      "story": "I coordinated instructional design, audiovisual production and QA for Hino’s web-based training materials.",
-      "asset": "assets/case/hino-concept-v11.webp"
+      "unit": "web-based training productions",
+      "story": "I coordinated instructional designers, audiovisual producers and QA specialists across multiple brands. We turned subject matter experts’ input into online training and reviewed the content and learner experience before release.",
+      "asset": "assets/case/training-production.webp"
     },
     {
       "id": "hino-business",
       "name": "Hino engagement",
-      "value": "38",
-      "unit": "dealers served",
-      "story": "I originated Hino’s first LMS engagement at Fentec. I led discovery and negotiations with training and IT stakeholders, then coordinated delivery and support as the platform grew.",
+      "value": "8+",
+      "unit": "business areas supported by the LMS",
+      "story": "I originated Hino’s first LMS engagement at Fentec and led discovery and negotiations with training and IT stakeholders. As the program grew, I coordinated platform updates and the creation of certification matrices for technical training, sales, service, parts, eco-driving and other areas.",
       "asset": "assets/case/hino-concept-v11.webp"
     },
     {
       "id": "edenred",
       "name": "Edenred Training",
       "value": "5,000+",
-      "unit": "platform users",
-      "story": "I coordinated delivery and long-term support for a customer-facing learning platform that taught users how to use Edenred’s products. I aligned teams across web, iOS and Android and coordinated QA, access validation and service recovery.",
+      "unit": "users across web, iOS and Android",
+      "story": "I coordinated delivery and long-term support for a platform that teaches customers how to use Edenred products. I aligned the web and mobile teams on QA, access checks and service recovery. The platform has been in service for over a decade.",
       "asset": "assets/case/edenred.webp"
     },
     {
       "id": "kia",
       "name": "Kia Sales Enablement Content",
       "value": "170+",
-      "unit": "sales enablement materials",
-      "story": "I coordinated the production of videos, animations, infographics and presentations, from specialist review through brand and legal approval. I also traveled across Mexico with Kia’s team to present the sales enablement strategy to brand decision-makers.",
+      "unit": "sales enablement materials per year",
+      "story": "I coordinated production of videos, animations, infographics and presentations from specialist review through brand and legal approval. I also traveled across Mexico with Kia’s team to present the sales enablement strategy to brand decision-makers.",
       "asset": "assets/case/kia.webp"
     },
     {
@@ -276,7 +276,7 @@ const portfolio = {
       "name": "Costco",
       "value": "1→12",
       "unit": "projects from one assignment",
-      "story": "An initial video for a proposal to Costco’s U.S. corporate team grew into 12 projects across multiple states. I worked with real estate and legal stakeholders to define scope, agree on pricing and secure approvals, then coordinated delivery with specialist teams.",
+      "story": "I coordinated a video for a proposal to Costco’s U.S. corporate team. That assignment grew into 12 projects. As the work expanded across Mexico, I brought production specialists and client reviewers together to manage schedules, revisions and approvals for each location.",
       "asset": "assets/case/costco.webp"
     },
     {
@@ -286,22 +286,25 @@ const portfolio = {
       "unit": "long-form episodes",
       "story": "I created this independent film-analysis project. I wrote scripts, produced the episodes and published the series across YouTube and Spotify.",
       "asset": "assets/case/cph-logo.webp",
-      "link": {"href":"https://www.youtube.com/@cineparahuevones","label":"Watch on YouTube"}
+      "link": {
+        "href": "https://www.youtube.com/@cineparahuevones",
+        "label": "Watch on YouTube"
+      }
     },
     {
       "id": "web",
       "name": "Studio websites",
-      "value": "10+",
+      "value": "15+",
       "unit": "web experiences",
-      "story": "At Fentec I led website delivery with UX/UI and engineering specialists. Work included WordPress and Shopify, from discovery through acceptance testing, launch and support.",
+      "story": "Starting at Fentec, I led website projects with UX designers, UI designers and engineers. I managed WordPress, Shopify and custom-coded builds from discovery through acceptance testing, launch and support.",
       "asset": "assets/fentec.svg"
     },
     {
       "id": "mazda",
       "name": "Mazda Technical Learning",
       "value": "10",
-      "unit": "courses in scope",
-      "story": "I coordinate instructional planning and technical reviews for courses aimed at both technical and nontechnical learners. I manage the work from script and terminology review through production, delivery and adaptation for Mazda’s learning platform.",
+      "unit": "courses in production",
+      "story": "I coordinate instructional planning and technical reviews for courses designed for both technical and nontechnical learners. I manage each course from script and terminology review through production, delivery and adaptation for Mazda’s learning platform.",
       "asset": "assets/case/mazda.webp"
     },
     {
@@ -330,26 +333,26 @@ const portfolio = {
     },
     {
       "id": "costco-production",
-      "name": "Costco",
-      "value": "1→12",
-      "unit": "projects from one assignment",
-      "story": "I coordinated a video for a proposal to Costco’s U.S. corporate team. As the work expanded across states, I brought production specialists and client reviewers together to manage schedules, revisions and approvals for each location.",
-      "asset": "assets/case/costco.webp"
+      "name": "Costco · On-location production",
+      "value": "10",
+      "unit": "days to deliver each production package",
+      "story": "Costco’s U.S. real estate team had fixed dates for site presentations across more than five Mexican states. While crews booked travel, I worked with specialists and Costco decision-makers to turn sensitive site data into scripts and shot lists. I coordinated filming, photography, design and final approvals across formats for all 12 projects.",
+      "asset": "assets/case/costco-production.webp"
     },
     {
       "id": "hino-architecture",
-      "name": "Hino Learning Management System (LMS)",
+      "name": "Hino LMS · Systems integration",
       "value": "7",
-      "unit": "integrated system components",
-      "story": "I led delivery across seven components: the learner web client, Android app, iOS app, admin portal, business intelligence dashboard, Django backend and AWS infrastructure. I coordinated integration and release acceptance across teams.",
+      "unit": "integrated components in one learning platform",
+      "story": "I led delivery across seven components: the learner website, Android and iOS apps, admin portal, business intelligence dashboard, Django backend and AWS infrastructure. I coordinated integration testing and release sign-off across teams.",
       "asset": "assets/architecture.webp"
     },
     {
       "id": "software-fabric",
-      "name": "AI-assisted delivery",
-      "value": "EN / ES",
-      "unit": "case files with sources",
-      "story": "I bring AI into web and software projects alongside a network of specialists. For this portfolio’s bilingual case-files demo, I use retrieval-augmented generation (RAG) so visitors can inspect the sources behind an answer.",
+      "name": "Human-led delivery",
+      "value": "2027",
+      "unit": "AI-assisted delivery",
+      "story": "I bring client, creative and technical teams together to decide where AI can help and where expert judgment matters most. My focus for 2027 is using retrieval-augmented generation (RAG) to ground answers in project documents, Model Context Protocol (MCP) to connect tools and generative AI to draft content for specialist review.",
       "asset": "assets/axel-at-work.webp",
       "link": {
         "href": "rag/",
